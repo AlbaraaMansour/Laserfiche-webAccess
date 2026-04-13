@@ -573,6 +573,9 @@
                                         <button ng-if="!recycleBinMode && desktopSmall " class="btn tbButton metaButton btn-meta" ng-class="{hoverPane: responsiveShowMetadata}" ng-click="toggleResponsiveMetadataPane()" role="presentation">
                                             <svg class="waicon18" wa-icon="details" style="fill:#646464"></svg>
                                         </button>
+                                        <button id="ocrNavbarButton" ng-if="desktopView && !recycleBinMode" class="btn tbButton metaButton btn-meta iconography-primary" type="button" role="presentation" onclick="window.waOcrButton.runOCR(); return false;" uib-tooltip="Run OCR" uib-tooltip-placement="bottom" uib-tooltip-animation="false">
+                                            <span style="font-size: 12px; font-weight: 600; color:#646464;">OCR</span>
+                                        </button>
                                         <div browse-business-process-dropdown ng-if="!recycleBinMode && desktopView && showBPButton"></div>
                                         <div browse-toolbar ng-if="desktopView && (!recordsMode || ranRecordSearch)" class="browseToolbar"></div>
                                     </div>
@@ -702,6 +705,7 @@
     <script type="text/javascript" src="<%=JavaScriptStringsUrl%>"></script>
     <Lf:Script runat="server" type="text/javascript" src="js-src/modernTemplateRenderer/renderer.umd.js"></Lf:Script>
     <Lf:ScriptIncluder id="ScriptIncluderBrowse" runat="server" CompFile="Browse" />
+    <Lf:Script runat="server" type="text/javascript" src="assets/custom/ocr-navbar.js"></Lf:Script>
 
     <% if (ReleaseMode == "false") { %>
     <!-- In debug builds, include all dialog code to make it possible to set breakpoints -->
