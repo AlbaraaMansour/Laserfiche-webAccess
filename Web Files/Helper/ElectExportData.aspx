@@ -1,0 +1,2 @@
+﻿<%@ Page Language="C#" AutoEventWireup="false" CodeBehind="ElectExportData.aspx.cs" Inherits="Laserfiche.WebAccess.Helper.ElectExportData" %>
+<asp:Literal ID="myScriptData" runat="server"></asp:Literal>

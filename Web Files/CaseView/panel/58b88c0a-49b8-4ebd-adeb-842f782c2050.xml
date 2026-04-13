@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:bpm="http://qaserver/bpm/mdwiki" exclude-result-prefixes="msxsl">
+	<xsl:output method="html" indent="yes" encoding="utf-8"/>
+	<xsl:param name="Role"></xsl:param>
+
+	<xsl:template match="bpm:CaseView" name="CasePanelViewTemplate">
+		<style type="text/css">
+			.outerDiv {
+				margin-top: 10px;
+			}
+			.tabLayoutDiv {
+				width: 100%;
+			}
+			.tabLayoutDiv .btn.btn-link {
+				padding: 2px;
+			}
+			.entitiesDiv {
+				padding: 20px;
+				background-color: #fafafa; 
+				width: 69%;
+			}
+			.entitiesDiv, .imageDiv {
+				display: inline-block;
+				vertical-align: top;
+			}
+			.entitiesDiv .datetimePickerDiv {
+				display: block;
+			}
+			.imageDiv {
+				width: 30%;
+				min-width: 100px;
+			}
+			.tabLayoutDiv .dialogTab {
+				background-color: #efefef;
+				border-color: #ccc;
+				border-top: 1px solid #ccc;
+			}
+			.tabLayoutDiv .dialogTab {
+				padding: 0;
+			}
+			.tabLayoutDiv .dialogTab.nav-tabs > li.active {
+				background-color: #fafafa; 
+				border-left: 1px solid #ccc;
+				border-right: 1px solid #ccc;
+				font-weight: 600;
+			}
+			.tabLayoutDiv .dialogTab.nav-tabs > li:not(.active):hover {
+				background-color: #ddd;
+			}
+			.tabLayoutDiv .dialogTab.nav-tabs > li.active a,
+			.tabLayoutDiv .dialogTab.nav-tabs > li:hover a {
+				color: #202020;
+			}
+			.tabLayoutDiv .dialogTab.nav-tabs > li > a, 
+			.tabLayoutDiv .dialogTab.nav-tabs > li > a:hover, 
+			.tabLayoutDiv .dialogTab.nav-tabs > li > a:focus {
+				margin: 0 !important;
+				padding: 12px 10px !important;
+			}
+			.tabLayoutDiv .dialogTab.nav-tabs > li > a::before {
+				background-color: #fafafa;
+				transform: none !important;
+				transition: none !important;
+				margin-left: -11px;
+				margin-bottom: -2px;
+				width: 102%;
+			}
+			.rtl .tabLayoutDiv .dialogTab.nav-tabs > li > a::before {
+				margin-right: -18px;
+			}
+			.tabLayoutDiv .dialogTab.nav-tabs > li:first-child {
+				margin-left: 20px;
+			}
+			.rtl .tabLayoutDiv .dialogTab.nav-tabs > li:first-child {
+				margin-right: 20px;
+			}
+			.tabLayoutDiv .dialogTab.nav-tabs > li > a {
+				margin-top: 4px;
+			}
+			.entitiesDiv .entityMember input {
+				width: 100%;
+			}
+			.entitiesDiv .entityMember .btn {
+				margin-bottom: 5px;
+			}
+			.entitiesDiv .multipleEntityInstance {
+				margin-bottom: 22px;
+			}
+			.entitiesDiv .multipleEntityInstance .propName {
+				font-size: 15px; 
+				font-weight: 600; 
+				margin-bottom: 8px;
+			}
+			.entitiesDiv .multipleEntityInstance .memberDiv {
+				margin-bottom: 2px;
+			}
+			.entitiesDiv .multipleEntityInstance .memberDiv > div {
+				display: inline-block;
+			}
+			.entitiesDiv .datetimePickerDiv {
+				display: block;
+			}
+		</style>
+		<div class="outerDiv">
+			<!-- Tab layout -->
+			<div class="tabLayoutDiv">
+				<xsl:if test="count(./bpm:BusinessEntities/*/bpm:BusinessEntity) > 0">
+				<!-- Navigation tabs, one tab per entity -->
+				<ul class="dialogTab nav nav-tabs" role="tablist">
+					<!-- Vendor -->
+					<xsl:call-template name="tab">
+						<xsl:with-param name="tabName">Vendor</xsl:with-param>
+					</xsl:call-template>
+					<!-- Location -->
+					<xsl:call-template name="tab">
+						<xsl:with-param name="tabName">EventLocation</xsl:with-param>
+					</xsl:call-template>
+					<!-- Duration -->
+					<xsl:call-template name="tab">
+						<xsl:with-param name="tabName">Duration</xsl:with-param>
+					</xsl:call-template>
+					<!-- Delivery -->
+					<!-- TODO: Sent & Received -->
+					<xsl:call-template name="tab">
+						<xsl:with-param name="tabName">Delivery</xsl:with-param>
+					</xsl:call-template>
+					<!-- RecordInventory -->
+					<!--<xsl:call-template name="tab">
+						<xsl:with-param name="tabName">RecordInventory</xsl:with-param>
+					</xsl:call-template>-->
+				</ul>
+				</xsl:if>
+				<!-- Tab content for each entity -->
+				<div class="entitiesDiv tab-content general-padding" role="document" style="border-top: none;">
+					<!-- Vendor -->
+					<xsl:apply-templates select="bpm:BusinessEntities/bpm:CustomProperty/bpm:BusinessEntity[@EntityName='Vendor']">
+					</xsl:apply-templates>
+					<!-- EventLocation -->
+					<xsl:apply-templates select="bpm:BusinessEntities/bpm:CustomProperty/bpm:BusinessEntity[@EntityName='EventLocation']">
+					</xsl:apply-templates>
+					<!-- Duration -->
+					<xsl:apply-templates select="bpm:BusinessEntities/bpm:CustomProperty/bpm:BusinessEntity[@EntityName='Duration']">
+					</xsl:apply-templates>
+					<!-- Delivery -->
+					<!-- TODO: Sent & Received -->
+					<xsl:apply-templates select="bpm:BusinessEntities/bpm:CustomProperty/bpm:BusinessEntity[@EntityName='Delivery']">
+					</xsl:apply-templates>
+					<!-- RecordInventory -->
+					<!--<xsl:apply-templates select="bpm:BusinessEntities/bpm:RelatedEntity/bpm:BusinessEntity[@EntityName='RecordInventory']">
+					</xsl:apply-templates>-->
+					<!-- RecordInventory -->
+					<!--<xsl:call-template name="multi_value_tab">
+						<xsl:with-param name="entityName">RecordInventory</xsl:with-param>
+						<xsl:with-param name="readonly">true</xsl:with-param>
+					</xsl:call-template>-->
+					
+					<!-- No entities -->
+					<xsl:if test="count(./bpm:BusinessEntities/*/bpm:BusinessEntity) = 0">
+						<span lf-localize="NO_CASE_FIELDS" style="font-size: 16px" />
+					</xsl:if>
+				</div>
+				<!--<div class="imageDiv general-padding">
+					<img id="CaseImage" src="CaseView/panel/placeholder-square.jpg" style="max-width: 100%" />
+				</div>-->
+			</div>
+		</div>
+	</xsl:template>
+	
+	<!-- Display tab heading -->
+	<xsl:template name="tab">
+		<xsl:param name="tabName"/>
+		<li role="tab">
+			<xsl:attribute name="class">
+				<xsl:choose>
+					<xsl:when test="$tabName = 'Vendor'"><xsl:text>active</xsl:text></xsl:when>
+					<xsl:otherwise></xsl:otherwise>
+				</xsl:choose>
+			</xsl:attribute>
+			<xsl:attribute name="id">
+				<xsl:value-of select="$tabName"/><xsl:text>Li</xsl:text> 
+			</xsl:attribute>
+			<a data-toggle="tab">
+				<xsl:attribute name="id">
+					<xsl:value-of select="$tabName"/><xsl:text>TabLabel</xsl:text> 
+				</xsl:attribute>
+				<xsl:attribute name="href">
+					<xsl:text>#</xsl:text><xsl:value-of select="$tabName"/> 
+				</xsl:attribute>
+				<xsl:call-template name="friendly_name">
+					<xsl:with-param name="name"><xsl:value-of select="$tabName"/></xsl:with-param>
+				</xsl:call-template>
+			</a>
+		</li>
+	</xsl:template>
+	
+	<!-- Display entity -->
+	<xsl:template match="bpm:BusinessEntities/*/bpm:BusinessEntity">
+		<div role="tabpanel">
+			<xsl:attribute name="class">
+				<xsl:choose>
+					<xsl:when test="@EntityName = 'Vendor'"><xsl:text>tab-pane active</xsl:text></xsl:when>
+					<xsl:otherwise>tab-pane</xsl:otherwise>
+				</xsl:choose>
+			</xsl:attribute>
+			<xsl:attribute name="id">
+				<xsl:value-of select="@EntityName"/>
+			</xsl:attribute>
+			<div class="section" role="presentation">
+				<xsl:choose>
+					<xsl:when test="count(bpm:Member) &lt; 1">
+						<div style="margin-bottom: 10px;">
+							<label>(Empty)</label>
+						</div>
+					</xsl:when>
+					<xsl:otherwise>
+						<div class="entityMembers">
+							<xsl:apply-templates select="bpm:Member"></xsl:apply-templates>
+						</div>
+					</xsl:otherwise>
+				</xsl:choose>
+			</div>
+		</div>
+	</xsl:template> 
+	
+	<!-- Display all entities of this type -->
+	<!-- SUPER HACKY FOR DEMO -->
+	<xsl:template name="multi_value_tab">
+		<xsl:param name="entityName"/>
+		<xsl:param name="readonly"/>
+		<div role="tabpanel">
+			<xsl:attribute name="class">
+				<xsl:choose>
+					<xsl:when test="$entityName = 'Vendor'"><xsl:text>tab-pane active</xsl:text></xsl:when>
+					<xsl:otherwise>tab-pane</xsl:otherwise>
+				</xsl:choose>
+			</xsl:attribute>
+			<xsl:attribute name="id">
+				<xsl:value-of select="$entityName"/>
+			</xsl:attribute>
+			<div class="section" role="presentation">
+				<div class="multipleEntityInstance"> 
+					<xsl:attribute name="ng-repeat">
+						<xsl:text>entity in properties.caseInfo.CaseType.BusinessEntityModels['RelatedEntity']</xsl:text>
+					</xsl:attribute>
+					<div class="propName"><xsl:text>{{ entity.Name }}</xsl:text></div>
+					<div class="memberDiv">
+						<xsl:attribute name="ng-repeat">
+							<xsl:text>member in entity.Members</xsl:text>
+						</xsl:attribute>
+						<div style="font-weight: 600; width: 150px;"><xsl:text>{{ member.Name }}</xsl:text></div>
+						<div><xsl:text>{{ member.Value }}</xsl:text></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</xsl:template>
+	
+	<!-- Display member -->
+	<xsl:template match="bpm:Member">
+		<div class="entityMember">
+			<label> 
+				<xsl:call-template name="friendly_name">
+					<xsl:with-param name="name"><xsl:value-of select="@MemberName"/></xsl:with-param>
+				</xsl:call-template>
+				<xsl:if test="@MemberName='TrackingNO'">
+					 <b>&#160;&#160;&#160;<a>
+					 <xsl:attribute name="target"><xsl:text>blank</xsl:text></xsl:attribute>
+					 <xsl:attribute name="href"><xsl:text>https://www.packagetrackr.com/track/{{properties.propertyMembersDict['</xsl:text><xsl:value-of select="./../@EntityName"/><xsl:text>_</xsl:text><xsl:value-of select="@MemberId"/><xsl:text>']}}#track-info-panel-region</xsl:text></xsl:attribute>Track</a></b>
+				</xsl:if>
+			</label>
+			<xsl:choose>
+				<xsl:when test="current()='File'">
+					&#160;&#160;
+					<button class="btn btn-link">
+					<xsl:attribute name="ng-click"><xsl:text>downloadFile('</xsl:text><xsl:value-of select="./../@EntityName"/><xsl:text>','</xsl:text><xsl:value-of select="@MemberId"/><xsl:text>')</xsl:text></xsl:attribute>Download
+					</button>
+					&#160;
+					<button class="btn btn-link">
+					<xsl:attribute name="ng-click"><xsl:text>uploadFile('</xsl:text><xsl:value-of select="./../@EntityName"/><xsl:text>','</xsl:text><xsl:value-of select="@MemberId"/><xsl:text>')</xsl:text></xsl:attribute>Update
+					</button>
+				</xsl:when>
+				<xsl:when test="current()='DateTime'">
+					<input type="text">
+					<xsl:attribute name="ng-change"><xsl:text>entityMemberChanged('</xsl:text><xsl:value-of select="./../@EntityName"/><xsl:text>','</xsl:text><xsl:value-of select="@MemberId"/><xsl:text>')</xsl:text></xsl:attribute>
+					<xsl:attribute name="ng-model"><xsl:text>properties.propertyMembersDict['</xsl:text><xsl:value-of select="./../@EntityName"/><xsl:text>_</xsl:text><xsl:value-of select="@MemberId"/><xsl:text>']</xsl:text></xsl:attribute>
+					<xsl:attribute name="ng-model-options"><xsl:text>{ debounce: { 'default': 500 } }</xsl:text></xsl:attribute>
+					<xsl:attribute name="datetime-picker" />
+					<xsl:attribute name="date">true</xsl:attribute>
+					<xsl:attribute name="time">true</xsl:attribute>
+					<xsl:choose><xsl:when test="$Role = 'Observer'">
+						<xsl:attribute name="disabled" />
+					</xsl:when></xsl:choose>
+					</input>
+				</xsl:when>
+				<xsl:otherwise>
+					<input type="text">
+					<xsl:attribute name="ng-change"><xsl:text>entityMemberChanged('</xsl:text><xsl:value-of select="./../@EntityName"/><xsl:text>','</xsl:text><xsl:value-of select="@MemberId"/><xsl:text>')</xsl:text></xsl:attribute>
+					<xsl:attribute name="ng-model"><xsl:text>properties.propertyMembersDict['</xsl:text><xsl:value-of select="./../@EntityName"/><xsl:text>_</xsl:text><xsl:value-of select="@MemberId"/><xsl:text>']</xsl:text></xsl:attribute>
+					<xsl:attribute name="ng-model-options"><xsl:text>{ debounce: { 'default': 500 } }</xsl:text></xsl:attribute>
+					<xsl:choose><xsl:when test="$Role = 'Observer'">
+						<xsl:attribute name="disabled" />
+					</xsl:when></xsl:choose>
+					</input>
+				</xsl:otherwise>
+			</xsl:choose>
+		</div>
+	</xsl:template>
+	
+	<!-- Replace ugly model or member name -->
+	<xsl:template name="friendly_name">
+		<xsl:param name="name"/>
+		<xsl:choose>
+			<xsl:when test="$name='Duration'"><xsl:text>Date</xsl:text></xsl:when>
+			<xsl:when test="$name='EndTime'"><xsl:text>End</xsl:text></xsl:when>
+			<xsl:when test="$name='StartTime'"><xsl:text>Start</xsl:text></xsl:when>
+			<xsl:when test="$name='EventLocation'"><xsl:text>Location</xsl:text></xsl:when>
+			<xsl:when test="$name='TrackingNO'"><xsl:text>Tracking Number</xsl:text></xsl:when>
+			<xsl:when test="$name='RecordInventory'"><xsl:text>Inventory</xsl:text></xsl:when>
+			<xsl:when test="$name='InventoryType'"><xsl:text>Inventory Type</xsl:text></xsl:when>
+			<xsl:when test="$name='InventoryNumber'"><xsl:text>Quantity</xsl:text></xsl:when>
+			<xsl:otherwise><xsl:value-of select="$name"/></xsl:otherwise>
+		</xsl:choose>
+	</xsl:template>
+</xsl:stylesheet>

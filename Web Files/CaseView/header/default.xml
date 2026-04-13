@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:bpm="http://qaserver/bpm/mdwiki" exclude-result-prefixes="msxsl">
+	<xsl:output method="html" indent="yes" encoding="utf-8"/>
+	<xsl:param name="Role"></xsl:param>
+	
+	<xsl:template match="bpm:CaseView" name="CaseViewTemplate">
+		<xsl:if test="count(./bpm:CaseStates/*/*) &gt; 0">
+			<div class="caseHeaderContainer">
+				<div class="casePropRow" role="list">
+					<xsl:apply-templates select="bpm:CaseStates">
+						<!--<xsl:with-param name="numStateTypes">TODO</xsl:with-param>-->
+					</xsl:apply-templates>
+				</div>
+			</div>
+		</xsl:if>
+	</xsl:template>
+	<xsl:template match="bpm:CaseStates/*">
+		<xsl:param name="numStateTypes"/>
+		<xsl:choose>
+			<xsl:when test="count(./bpm:CaseState) &gt; 0">
+				<div role="listitem" class="threeColumn">
+					<!--<xsl:attribute name="class">
+						<xsl:choose>
+							<xsl:when test="$numStateTypes = 2"><xsl:text>twoColumn</xsl:text></xsl:when>
+							<xsl:when test="$numStateTypes = 3"><xsl:text>threeColumn</xsl:text></xsl:when>
+						</xsl:choose>
+					</xsl:attribute>-->
+					<div class="caseProp">
+						<label><xsl:value-of select="name(.)"/></label>
+						<select style="max-width: 250px;">
+							<xsl:choose><xsl:when test="$Role = 'Observer'">
+								<xsl:attribute name="disabled" />
+							</xsl:when></xsl:choose>
+							<xsl:attribute name="ng-change">
+								<xsl:text>stateChanged('</xsl:text><xsl:value-of select="name(.)"/><xsl:text>')</xsl:text>
+							</xsl:attribute>
+							<xsl:attribute name="ng-model">
+								<xsl:text>stateTypes['</xsl:text><xsl:value-of select="name(.)"/><xsl:text>']</xsl:text>
+							</xsl:attribute>
+							<option value=""></option>
+							<xsl:for-each select="./bpm:CaseState">
+								<option value="{id}">
+									<xsl:attribute name="value"><xsl:value-of select="@Id"/></xsl:attribute>
+									<xsl:value-of select="@Name"/>
+								</option>
+							</xsl:for-each>
+						</select>
+					</div>
+				</div>
+			</xsl:when>
+		</xsl:choose>
+	</xsl:template>
+</xsl:stylesheet>

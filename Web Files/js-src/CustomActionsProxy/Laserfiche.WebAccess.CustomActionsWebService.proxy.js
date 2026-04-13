@@ -1,0 +1,1 @@
+﻿WSDefs.push({"Laserfiche.WebAccess.CustomActionsWebService":{"PerformCustomAction":["actionID", "args"]}});

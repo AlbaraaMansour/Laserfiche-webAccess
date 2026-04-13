@@ -1,0 +1,1 @@
+function CloseFolderController(o,l,e){o.descriptionKey="CLOSE_CTRL_MSG",o.start=function(){l.close(!0)},o.close=function(){l.close()}}CloseFolderController.$inject=["$scope","$uibModalInstance","params"],dialogs.cp?dialogs.cp.register("CloseFolderController",CloseFolderController):dialogs.controller("CloseFolderController",CloseFolderController);

@@ -1,0 +1,1 @@
+WSDefs.push({"Laserfiche.WebAccess.RecycleBinService":{"Cancel":["repoName","token"],"GetProgress":["repoName","token"],"PurgeEntries":["repoName","rows","purgeAll"],"RestoreEntriesByFullPath":["repoName","rows","targetPath"],"RestoreEntriesByTargetId":["repoName","rows","id"],"RestorePages":["repoName","rows","howToHandle"]}});

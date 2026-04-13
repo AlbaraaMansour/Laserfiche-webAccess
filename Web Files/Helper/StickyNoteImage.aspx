@@ -1,0 +1,2 @@
+<%@ Page Language="C#" AutoEventWireup="false" CodeBehind="StickyNoteImage.aspx.cs" Inherits="Laserfiche.WebAccess.StickyNoteImage" %>
+<% // Laserfiche  - Copyright(c) 2009-2013 Compulink Management Center, Inc. %>

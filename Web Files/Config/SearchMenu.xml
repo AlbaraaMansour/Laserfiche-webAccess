@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SearchMenuDefinition>
+	<SearchItem>Basic</SearchItem>
+	<SearchItem>Text</SearchItem>
+	<SearchItem>AnyField</SearchItem>
+	<SearchItem>Modified</SearchItem>
+	<SearchItem>Pages</SearchItem>
+	<SearchItem>Comments</SearchItem>
+	<SearchItem>AnnText</SearchItem>
+	<SearchItem>Name</SearchItem>
+	<SearchItem>StampName</SearchItem>
+	<SearchItem>Creator</SearchItem>
+	<SearchItem>Template</SearchItem>
+	<SearchItem>Efile</SearchItem>
+	<SearchItem>Tags</SearchItem>
+  <SearchItem>SearchFolder</SearchItem>
+  <SearchItem>Versions</SearchItem>
+  <SearchItem>DigitalSignatures</SearchItem>
+</SearchMenuDefinition>

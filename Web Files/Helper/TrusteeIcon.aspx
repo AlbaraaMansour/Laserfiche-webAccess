@@ -1,0 +1,2 @@
+<%@ Page Language="C#" AutoEventWireup="false" CodeBehind="TrusteeIcon.aspx.cs" Inherits="Laserfiche.WebAccess.TrusteeIcon" %>
+<% // Laserfiche  - Copyright(c) 2009-2013 Compulink Management Center, Inc. %>

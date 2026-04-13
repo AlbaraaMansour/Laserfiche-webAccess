@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CustomTools>
+  <FolderBrowserContextMenu>
+    <Action>12d0ab20_b0c4_408d_8f0f_9800db161843</Action>
+    <Action>69917b5e_f4d6_4c48_9f0d_cd497a49c288</Action>
+    <Action>your-guid-here</Action>
+    <Action>999683d3_2202_48bd_a3a2_196bea54d135</Action>
+    <Action>1182ef81_18a4_476e_81ef_81d9dda0d231</Action>
+  </FolderBrowserContextMenu>
+  <FolderBrowserToolbar>
+    <Action>12d0ab20_b0c4_408d_8f0f_9800db161843</Action>
+    <Action>69917b5e_f4d6_4c48_9f0d_cd497a49c288</Action>
+    <Action>your-guid-here</Action>
+    <Action>999683d3_2202_48bd_a3a2_196bea54d135</Action>
+    <Action>1182ef81_18a4_476e_81ef_81d9dda0d231</Action>
+  </FolderBrowserToolbar>
+  <DocumentViewerToolbar>
+    <Action>12d0ab20_b0c4_408d_8f0f_9800db161843</Action>
+    <Action>69917b5e_f4d6_4c48_9f0d_cd497a49c288</Action>
+    <Action>your-guid-here</Action>
+    <Action>999683d3_2202_48bd_a3a2_196bea54d135</Action>
+    <Action>1182ef81_18a4_476e_81ef_81d9dda0d231</Action>
+  </DocumentViewerToolbar>
+</CustomTools>

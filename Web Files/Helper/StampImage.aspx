@@ -1,0 +1,2 @@
+<%@ Page Language="C#" AutoEventWireup="false" CodeBehind="StampImage.aspx.cs" Inherits="Laserfiche.WebAccess.StampImage" %>
+<% // Laserfiche  - Copyright(c) 2009-2013 Compulink Management Center, Inc. %>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CustomTools>
+  <FolderBrowserContextMenu>
+    <!--<Action>CustomActionId</Action>-->
+    <!--<Action></Action>--> <!-- divider -->
+  </FolderBrowserContextMenu>
+  <FolderBrowserToolbar>
+  </FolderBrowserToolbar>
+  <DocumentViewerToolbar>
+  </DocumentViewerToolbar>
+</CustomTools>

@@ -1,0 +1,91 @@
+<instrumentationManifest xmlns="http://schemas.microsoft.com/win/2004/08/events">
+ <instrumentation xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:win="http://manifests.microsoft.com/win/2004/08/windows/events">
+  <events xmlns="http://schemas.microsoft.com/win/2004/08/events">
+<provider name="Laserfiche-WebClient-Performance" guid="{83659974-1ae5-57a9-bd1f-4936c78e4942}" symbol="LaserficheWebClientPerformance" messageFileName="C:\Program Files\Laserfiche\Web Access\webclientperfevtlog.dll" resourceFileName="C:\Program Files\Laserfiche\Web Access\webclientperfevtlog.dll">
+ <channels>
+  <channel chid="Operational" name="Laserfiche-WebClient-Performance/Operational" value="17" type="Operational" enabled="true"/>
+  <channel chid="Analytic" name="Laserfiche-WebClient-Performance/Analytic" value="18" type="Analytic" enabled="false"/>
+ </channels>
+ <tasks>
+  <task name="PerformanceTraceEvent" message="$(string.task_PerformanceTraceEvent)" value="65530"/>
+  <task name="WebStats" message="$(string.task_WebStats)" value="65531"/>
+  <task name="HealthCheck" message="$(string.task_HealthCheck)" value="65532"/>
+  <task name="PerformanceWarning" message="$(string.task_PerformanceWarning)" value="65533"/>
+  <task name="EventSourceMessage" message="$(string.task_EventSourceMessage)" value="65534"/>
+ </tasks>
+ <opcodes>
+ </opcodes>
+ <keywords>
+  <keyword name="Session3" message="$(string.keyword_Session3)" mask="0x100000000000"/>
+  <keyword name="Session2" message="$(string.keyword_Session2)" mask="0x200000000000"/>
+  <keyword name="Session1" message="$(string.keyword_Session1)" mask="0x400000000000"/>
+  <keyword name="Session0" message="$(string.keyword_Session0)" mask="0x800000000000"/>
+ </keywords>
+ <events>
+  <event value="0" version="0" level="win:LogAlways" symbol="EventSourceMessage" task="EventSourceMessage" template="EventSourceMessageArgs"/>
+  <event value="1" version="0" level="win:Informational" symbol="PerformanceWarning" message="$(string.event_PerformanceWarning)" task="PerformanceWarning" channel="Operational" template="PerformanceWarningArgs"/>
+  <event value="2" version="0" level="win:Informational" symbol="HealthCheck" message="$(string.event_HealthCheck)" task="HealthCheck" channel="Operational" template="HealthCheckArgs"/>
+  <event value="3" version="0" level="win:Informational" symbol="WebStats" message="$(string.event_WebStats)" task="WebStats" channel="Operational" template="WebStatsArgs"/>
+  <event value="4" version="0" level="win:Verbose" symbol="PerformanceTraceEvent" message="$(string.event_PerformanceTraceEvent)" task="PerformanceTraceEvent" channel="Analytic" template="PerformanceTraceEventArgs"/>
+ </events>
+ <templates>
+  <template tid="EventSourceMessageArgs">
+   <data name="message" inType="win:UnicodeString"/>
+  </template>
+  <template tid="PerformanceWarningArgs">
+   <data name="message" inType="win:UnicodeString"/>
+   <data name="operationType" inType="win:UnicodeString"/>
+   <data name="operationName" inType="win:UnicodeString"/>
+   <data name="operationBegan" inType="win:FILETIME"/>
+   <data name="elapsedTime" inType="win:Int32"/>
+   <data name="sessionID" inType="win:UnicodeString"/>
+   <data name="repositoryName" inType="win:UnicodeString"/>
+   <data name="userName" inType="win:UnicodeString"/>
+  </template>
+  <template tid="HealthCheckArgs">
+   <data name="messageJSON" inType="win:UnicodeString"/>
+  </template>
+  <template tid="WebStatsArgs">
+   <data name="messageGuid" inType="win:UnicodeString"/>
+   <data name="messageIndex" inType="win:Int32"/>
+   <data name="messageCount" inType="win:Int32"/>
+   <data name="messageJSON" inType="win:UnicodeString"/>
+  </template>
+  <template tid="PerformanceTraceEventArgs">
+   <data name="sourceModule" inType="win:UnicodeString"/>
+   <data name="eventCategory" inType="win:UnicodeString"/>
+   <data name="requestPath" inType="win:UnicodeString"/>
+   <data name="operationID" inType="win:UnicodeString"/>
+   <data name="sessionID" inType="win:UnicodeString"/>
+   <data name="repositoryName" inType="win:UnicodeString"/>
+   <data name="userName" inType="win:UnicodeString"/>
+   <data name="requestLength" inType="win:Int64"/>
+   <data name="responseLength" inType="win:Int64"/>
+   <data name="operationName" inType="win:UnicodeString"/>
+   <data name="elapsed" inType="win:Int32"/>
+   <data name="extendedInfo" inType="win:UnicodeString"/>
+  </template>
+ </templates>
+</provider>
+</events>
+</instrumentation>
+<localization>
+ <resources culture="en-US">
+  <stringTable>
+   <string id="event_HealthCheck" value="HealthCheck event"/>
+   <string id="event_PerformanceTraceEvent" value="Trace Event"/>
+   <string id="event_PerformanceWarning" value="%1"/>
+   <string id="event_WebStats" value="WebStats event"/>
+   <string id="keyword_Session0" value="Session0"/>
+   <string id="keyword_Session1" value="Session1"/>
+   <string id="keyword_Session2" value="Session2"/>
+   <string id="keyword_Session3" value="Session3"/>
+   <string id="task_EventSourceMessage" value="EventSourceMessage"/>
+   <string id="task_HealthCheck" value="HealthCheck"/>
+   <string id="task_PerformanceTraceEvent" value="PerformanceTraceEvent"/>
+   <string id="task_PerformanceWarning" value="PerformanceWarning"/>
+   <string id="task_WebStats" value="WebStats"/>
+  </stringTable>
+ </resources>
+</localization>
+</instrumentationManifest>

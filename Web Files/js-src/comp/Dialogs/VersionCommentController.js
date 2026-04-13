@@ -1,0 +1,1 @@
+function VersionCommentController(o,n,e){o.okClick=function(){n.close({comment:o.comment})}}VersionCommentController.$inject=["$scope","$uibModalInstance","params"],dialogs.cp?dialogs.cp.register("VersionCommentController",VersionCommentController):dialogs.controller("VersionCommentController",VersionCommentController);

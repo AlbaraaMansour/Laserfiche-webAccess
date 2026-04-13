@@ -1,0 +1,1 @@
+WSDefs.push({"Laserfiche.WebAccess.SecurityReportService":{"GetTrusteeAccessToken":["repoName","trustee"],"RunAccessTokenReport":["repoName","listingType","trustees"],"RunEntryRightsAuditReport":["repoName","listingType","ids","searchHandle","subview","trustees","columnCodes"],"RunUserRightsReport":["repoName","listingType","ids","trustees","columnCodes"]}});

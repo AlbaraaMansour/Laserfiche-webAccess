@@ -1,0 +1,12 @@
+<LightColumns>
+	<Columns>
+		<Column>COLUMN_TYPE_NUMPAGES</Column>
+		<Column>COLUMN_TYPE_LASTDATE</Column>
+		<Column>COLUMN_TYPE_ELEC_SIZE</Column>
+	</Columns>
+	<Formatter Separator=" - ">
+		<Part>{0} {PAGE_S}</Part>
+		<Part>{1}</Part>
+		<Part>{2}</Part>
+	</Formatter>
+</LightColumns>

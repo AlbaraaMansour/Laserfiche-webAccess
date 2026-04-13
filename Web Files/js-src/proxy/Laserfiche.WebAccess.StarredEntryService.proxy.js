@@ -1,0 +1,1 @@
+WSDefs.push({"Laserfiche.WebAccess.StarredEntryService":{"GetStarredEntryIds":["repoName"],"StarAll":["repoName","entryIds"],"StarEntry":["repoName","entryId"],"UnstarAll":["repoName","entryIds"],"UnstarEntry":["repoName","entryId"]}});

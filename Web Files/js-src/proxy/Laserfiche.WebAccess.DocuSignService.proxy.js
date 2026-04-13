@@ -1,0 +1,1 @@
+WSDefs.push({"Laserfiche.WebAccess.DocuSignService":{"CacheLastDocuSignError":["dsError"],"CheckDSSendStatus":["repoName","token"],"GetAddressBook":[],"GetDSTemplateInfoById":["repoName","templateID"],"IsDSAPIUserValid":["repoName"],"SendDocuSignEnvelope":["repoName","ids","templateID","subj","text","roles"],"SetAuditReason":["repoName","ids","reasonID","reasonComment"]}});

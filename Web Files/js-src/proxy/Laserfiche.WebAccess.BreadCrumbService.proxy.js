@@ -1,0 +1,1 @@
+WSDefs.push({"Laserfiche.WebAccess.BreadCrumbService":{"GetIconPathFromEntry":["repoName","entryId"],"GetPathNodesToRoot":["repoName","entryId"],"GetPathNodesToRootEnforce":["repoName","entryId","enforced"]}});

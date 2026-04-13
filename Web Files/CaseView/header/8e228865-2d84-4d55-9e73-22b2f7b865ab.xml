@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:bpm="http://qaserver/bpm/mdwiki" exclude-result-prefixes="msxsl">
+	<xsl:output method="html" indent="yes" encoding="utf-8"/>
+	<xsl:param name="Role"></xsl:param>
+	<xsl:param name="State"></xsl:param>
+	
+	<xsl:template match="bpm:CaseView" name="CaseViewTemplate">
+		<style type="text/css">
+			.casePropRow > div {
+				display: inline-block;
+			}
+		</style>
+		
+		<div class="caseHeaderContainer" style="font-size: 15px;">
+			<div class="casePropRow" role="list">
+				<div role="listitem" class="xthreeColumn">
+					<!-- Milestone State -->
+					<xsl:apply-templates select="bpm:CaseStates/bpm:Milestone"></xsl:apply-templates>
+				</div>&#160;&#160;&#160;
+				<div role="listitem" class="xthreeColumn">
+					<!-- StockInfo:Quantity -->
+					<xsl:apply-templates select="bpm:BusinessEntities/bpm:CustomProperty/bpm:BusinessEntity[@EntityName='StockInfo']/bpm:Member[@MemberName='Quantity']">
+					</xsl:apply-templates>
+				</div>&#160;&#160;&#160;
+				<div role="listitem" class="xthreeColumn">
+					<!-- StockInfo:ShelfLocation -->
+					<xsl:apply-templates select="bpm:BusinessEntities/bpm:CustomProperty/bpm:BusinessEntity[@EntityName='StockInfo']/bpm:Member[@MemberName='ShelfLocation']">
+					</xsl:apply-templates>
+				</div>
+			</div>
+		</div>
+	</xsl:template>
+	
+	<!-- Display Milestone State read-only -->
+	<xsl:template match="bpm:CaseStates/bpm:Milestone">
+		<div class="caseProp">
+			<!-- Show patient status as dropdown -->
+			<!--<label>Status</label>
+			<select ng-change="stateChanged('Milestone')" ng-model="stateTypes['Milestone']"><option value=""></option>
+			<xsl:for-each select="bpm:CaseState">
+				<option>
+					<xsl:attribute name="value"><xsl:value-of select="@Id"/></xsl:attribute>
+					<xsl:value-of select="@Name"/>
+				</option>
+			</xsl:for-each>
+			</select>-->
+			<!-- Show patient status as plaintext -->
+			<em><xsl:text>Status:&#160;</xsl:text></em>
+			{{currentActiveStateName}}
+			<!--<xsl:for-each select="bpm:CaseState">
+				<span>
+					<xsl:text></xsl:text>
+					<xsl:attribute name="ng-show">
+						<xsl:text>'{{stateTypes['Milestone']}}' === '</xsl:text> 
+						<xsl:value-of select="@Id"/>
+						<xsl:text>'</xsl:text>
+					</xsl:attribute>
+					<xsl:text>{{'</xsl:text><xsl:value-of select="@Name"/><xsl:text>' || ''}}</xsl:text>
+				</span>
+			</xsl:for-each>-->
+		</div>
+	</xsl:template>
+	
+	<!-- Display member -->
+	<xsl:template match="bpm:Member">
+		<xsl:call-template name="plaintext">
+		</xsl:call-template>
+	</xsl:template>
+	
+	<!-- Display member and value as text -->
+	<xsl:template name="plaintext">
+		<div class="caseProp plaintext">
+			<em>
+				<xsl:call-template name="friendly_name">
+					<xsl:with-param name="name"><xsl:value-of select="@MemberName"/></xsl:with-param>
+				</xsl:call-template>
+				<xsl:text>:&#160;&#160;</xsl:text>
+			</em>
+			<xsl:text>{{properties.propertyMembersDict['</xsl:text><xsl:value-of select="./../@EntityName"/><xsl:text>_</xsl:text><xsl:value-of select="@MemberId"/><xsl:text>'] || '--'}}</xsl:text>
+			<br/>
+		</div>
+	</xsl:template>
+	
+	<!-- Replace ugly model or member name -->
+	<xsl:template name="friendly_name">
+		<xsl:param name="name"/>
+		<xsl:choose>
+			<xsl:when test="$name='ProductInfo'"><xsl:text>Product</xsl:text></xsl:when>
+			<xsl:when test="$name='ManufacturerInfo'"><xsl:text>Manufacturer</xsl:text></xsl:when>
+			<xsl:when test="$name='StockInfo'"><xsl:text>Stock</xsl:text></xsl:when>
+			<xsl:when test="$name='ShelfLocation'"><xsl:text>Shelf Location</xsl:text></xsl:when>
+			<xsl:otherwise><xsl:value-of select="$name"/></xsl:otherwise>
+		</xsl:choose>
+	</xsl:template>
+	
+</xsl:stylesheet>

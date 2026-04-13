@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:bpm="http://qaserver/bpm/mdwiki" exclude-result-prefixes="msxsl">
+	<xsl:output method="html" indent="yes" encoding="utf-8"/>
+	<xsl:param name="Role"></xsl:param>
+
+	<xsl:template match="bpm:CaseView" name="CasePanelViewTemplate">
+		<style type="text/css">
+			.tableDiv, .imageDiv {
+				display: inline-block;
+				vertical-align: top;
+				padding: 20px;
+			}
+			.tableDiv {
+				width: 70% !important;
+			}
+			.imageDiv {
+				width: 25%;
+				margin-left: 4%;
+				min-width: 100px;
+			}
+			.tableDiv .btn.btn-link {
+				padding: 2px;
+			}
+			.entitiesDiv .entityMember .btn {
+				margin-bottom: 5px;
+			}
+		</style>
+		<div class="tableDiv">
+			<div class="table-container" style="table-layout: fixed;"> 
+				<xsl:apply-templates select="bpm:BusinessEntities"/>
+			</div>
+		</div>
+		<div class="imageDiv">
+			<img id="CaseImage" src="CaseView/panel/placeholder-square.jpg" style="max-width: 100%" />
+		</div>
+	</xsl:template>
+
+	<xsl:template match="bpm:BusinessEntities/*">
+		<xsl:for-each select="bpm:BusinessEntity">
+			<xsl:variable name="modelId"><xsl:value-of select="@EntityModelId"/></xsl:variable>
+			<div class="table-row">
+				<div class="table-cell">
+					<div class="expandCollapseBlock">
+						<xsl:attribute name="ng-click"><xsl:text>showHideEntityModel('</xsl:text><xsl:value-of select="$modelId"/><xsl:text>')</xsl:text></xsl:attribute>
+						<span><xsl:attribute name="ng-show"><xsl:text>!isModelHidden('</xsl:text><xsl:value-of select="$modelId"/><xsl:text>')</xsl:text></xsl:attribute><svg class="waicon18" wa-icon="arrow-down"/></span>
+						<span><xsl:attribute name="ng-show"><xsl:text>isModelHidden('</xsl:text><xsl:value-of select="$modelId"/><xsl:text>')</xsl:text></xsl:attribute><svg class="waicon18" wa-icon="arrow-right"/></span>
+						<xsl:call-template name="friendly_name">
+							<xsl:with-param name="name"><xsl:value-of select="@EntityName"/></xsl:with-param>
+						</xsl:call-template>
+						<xsl:if test="@EntityDescription"><span class="font-color-secondary"><xsl:text>(</xsl:text><xsl:value-of select="@EntityDescription"/><xsl:text>)</xsl:text></span></xsl:if>
+					</div>
+				</div>
+				<div class="table-cell modelCell">
+					<xsl:attribute name="ng-hide"><xsl:text>isModelHidden('</xsl:text><xsl:value-of select="$modelId"/><xsl:text>')</xsl:text></xsl:attribute>
+					<xsl:choose>
+						<xsl:when test="count(bpm:Member) &lt; 1">
+							<div style="margin-bottom: 10px;">
+								<label lf-localize="NONE_PARENTHESES"></label>
+							</div>
+						</xsl:when>
+						<xsl:otherwise>
+							<div class="entityMembers">
+								<xsl:apply-templates select="bpm:Member"></xsl:apply-templates>
+							</div>
+						</xsl:otherwise>
+					</xsl:choose>
+				</div>
+			</div>
+		</xsl:for-each>
+	</xsl:template>
+	
+	<!-- Display member as an input box or file options -->
+	<!-- Insert bpm:Member template ->
+	
+	<!-- Replace ugly model or member name -->
+	<xsl:template name="friendly_name">
+		<xsl:param name="name"/>
+		<xsl:choose>
+			<xsl:when test="$name='entityName'"><xsl:text>Friendly Name</xsl:text></xsl:when>
+			<xsl:otherwise><xsl:value-of select="$name"/></xsl:otherwise>
+		</xsl:choose>
+	</xsl:template>
+</xsl:stylesheet>

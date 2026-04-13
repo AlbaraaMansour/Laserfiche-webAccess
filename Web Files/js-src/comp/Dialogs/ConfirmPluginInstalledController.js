@@ -1,0 +1,1 @@
+function ConfirmPluginInstalledController(l,n,o){l.close=function(l){n.close(l)}}ConfirmPluginInstalledController.$inject=["$scope","$uibModalInstance","params"],dialogs.cp?dialogs.cp.register("ConfirmPluginInstalledController",ConfirmPluginInstalledController):dialogs.controller("ConfirmPluginInstalledController",ConfirmPluginInstalledController);

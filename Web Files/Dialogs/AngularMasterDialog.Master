@@ -1,0 +1,38 @@
+﻿<% // Laserfiche  - Copyright(c) 2009-2013 Compulink Management Center, Inc. %>
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="AngularMasterDialog.master.cs" Inherits="Laserfiche.WebAccess.Dialogs.AngularMasterDialog" %>
+<%@ Register TagPrefix="Lf" Namespace="Laserfiche.WebAccess.Common.UtilControls" Assembly="WebAccessCommon"  %>
+
+<asp:ContentPlaceHolder ID="StylePlaceHolder" runat="server">
+</asp:ContentPlaceHolder>
+
+<div class="modal-header" id="headerDiv" runat="server" ng-show="!hideDialog && !hideDialogHeader">
+    <span class="dialogTitle"> <!-- aria-labelledby -->
+        <span class="dialogHeaderText" ng-show="modalTitle" ng-style="getResponsiveTitleStyle()">{{modalTitle}}</span>
+        <span class="dialogHeaderText" ng-hide="modalTitle">
+            <Lf:Localizer runat="server" id="TitleString" />
+        </span>
+    </span>
+    <button class="dialog-fullscreen btn iconography-primary" id="dialogButtonNormalScreen" ng-if="enableFullScreen && fullScreen" ng-click="toggleFullScreen()" role="button" tabindex="0" aria-label="{{::getString('NORMAL_SCREEN')}}" uib-tooltip="{{::getString('NORMAL_SCREEN')}}" uib-tooltip-placement="bottom" uib-tooltip-animation="false" uib-tooltip-append-to-body="true">
+        <svg class="waicon24" wa-icon="normal-screen"></svg>
+    </button>
+    <button class="dialog-fullscreen btn iconography-primary" id="dialogButtonNormalScreen" ng-if="enableFullScreen && !fullScreen" ng-click="toggleFullScreen()" role="button" tabindex="0" aria-label="{{::getString('FULL_SCREEN')}}" uib-tooltip="{{::getString('FULL_SCREEN')}}" uib-tooltip-placement="bottom" uib-tooltip-animation="false" uib-tooltip-append-to-body="true">
+        <svg class="waicon24" wa-icon="full-screen"></svg>
+    </button>
+    <a href="javascript:void(0)" class='icon-close dialogClose icon-fading' ng-click='cancelXClick ? cancelXClick() : $close();' ng-hide='hideDialogCloseButton' ng-class="{ noTitle: <%= String.IsNullOrEmpty(TitleKey)? "true" : "false" %> && !modalTitle }" title="<%= Laserfiche.WebAccess.Resources.StringTable.GetString("CLOSE") %>"></a>
+</div>
+
+<asp:ContentPlaceHolder ID="BodyHeaderPlaceHolder" runat="server"></asp:ContentPlaceHolder>
+
+<div runat="server" id="bodyDiv" class="modal-body {{modalBodyClass}}" ng-class="{ 'hideFooter': hideDialogFooter }" ng-show="!hideDialog">
+    <%-- modal-body-inner is used for determine the actual dimension if rendered completely without scroll bar --%>
+    <div class="modal-body-inner" ng-style="!hideOverflowVisible && { 'overflow': 'visible' }">
+        <asp:ContentPlaceHolder ID="BodyPlaceHolder" runat="server">
+        </asp:ContentPlaceHolder>
+    </div>
+</div>
+
+<div class="modal-footer" id="footerDiv" runat="server" ng-show="!hideDialog && !hideDialogFooter">    
+    <asp:ContentPlaceHolder ID="FooterPlaceHolder" runat="server">
+    </asp:ContentPlaceHolder>
+    <button class="btn btn-link helpButton" runat="server" id="helpButton" role="link"><Lf:Localizer runat="server" Key="LEARN_MORE" /></button>
+</div>

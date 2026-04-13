@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:bpm="http://qaserver/bpm/mdwiki" exclude-result-prefixes="msxsl">
+	<xsl:output method="html" indent="yes" encoding="utf-8"/>
+	<xsl:param name="Role"></xsl:param>
+	<xsl:param name="State"></xsl:param>
+
+	<xsl:template match="bpm:CaseView" name="CaseViewTemplate">
+		<style type="text/css">
+			.ltr .defaultCaseForm .entityRow .table-cell input {
+				margin-left: 15px;
+			}
+			.rtl .defaultCaseForm .entityRow .table-cell input {
+				margin-right: 15px;
+			}
+			.defaultCaseForm .entityRow input {
+				width: 220px;
+			}
+			.defaultCaseForm .table-row .table-cell:first-child {
+				width: 30%;
+			}
+		</style>
+		
+		<div class="section defaultCaseForm" style="margin-top: 10px;">
+			<div class="table-container" style="width: 100%;">
+				<div class="table-row">
+					<div class="table-cell">
+						<label for="txtNewCaseName" style="vertical-align: sub;"><span lf-localize="NAME" /></label>
+					</div>
+					<div class="table-cell">
+						<input type="text" id="txtNewCaseName" ng-model="newCaseName" select-all="" ng-enter="trySubmit()" style="margin-bottom: 10px; width: 100%;" />
+					</div>
+				</div>
+				<div class="table-row">
+					<div class="table-cell">
+						<label for="txtCaseDescription" style="vertical-align: sub;"><span lf-localize="DESCRIPTION" /></label>
+					</div>
+					<div class="table-cell">
+						<textarea id="txtCaseDescription" style="resize: none; width: 100%; margin-bottom: 10px;" ng-model="caseDescription" maxlength="1000" ng-maxlength="1000" ng-enter="trySubmit()"></textarea>
+					</div>
+				</div>
+				<div class="table-row">
+					<div class="table-cell">
+						<label for="txtTags" style="vertical-align: sub;"><span lf-localize="TAGS" /></label>
+					</div>
+					<div class="table-cell">
+						<!-- TODO list the existent ones from ./bpm:CaseTags -->
+						<input type="text" id="txtTags" ng-model="tags" select-all="" ng-enter="trySubmit()" style="margin-bottom: 10px; width: 100%;" />
+					</div>
+				</div>
+				<xsl:for-each select="./bpm:BusinessEntities/*/bpm:BusinessEntity">
+					<div class="table-row entityRow">
+						<div class="table-cell">
+							 <a href="#" class="expandCollapseBlock"> 
+								<xsl:attribute name="ng-click"><xsl:text>showHideEntityModel('</xsl:text><xsl:value-of select="./@EntityName"/><xsl:text>')</xsl:text></xsl:attribute>
+								<span style="font-weight: 600px;"><xsl:attribute name="ng-show"><xsl:text>!isModelHidden('</xsl:text><xsl:value-of select="./@EntityName"/><xsl:text>')</xsl:text></xsl:attribute>-</span>
+								<span style="font-weight: 600px;"><xsl:attribute name="ng-show"><xsl:text>isModelHidden('</xsl:text><xsl:value-of select="./@EntityName"/><xsl:text>')</xsl:text></xsl:attribute>+</span>
+								&#160; 
+								<xsl:call-template name="friendly_name">
+									<xsl:with-param name="name"><xsl:value-of select="@EntityName"/></xsl:with-param>
+								</xsl:call-template>
+								<!--<span class="font-color-secondary" ng-show="entityModel.Description">({{ entityModel.Description }})</span>-->
+							</a>
+						</div>
+						<div class="table-cell">
+							<div>
+								<xsl:attribute name="ng-hide"><xsl:text>isModelHidden('</xsl:text><xsl:value-of select="./@EntityName"/><xsl:text>')</xsl:text></xsl:attribute>
+								<xsl:for-each select="./bpm:Member">
+									<div style="margin-bottom: 0;"> 
+										<label style="display: inline-block;">
+											<xsl:call-template name="friendly_name">
+												<xsl:with-param name="name"><xsl:value-of select="@MemberName"/></xsl:with-param>
+											</xsl:call-template>
+										</label>
+										<xsl:choose>
+											<xsl:when test="current()='File'">
+												 <div style="margin-bottom: 10px !important; display: inline-block; margin-left: 15px;">---</div>
+											</xsl:when>
+											<xsl:when test="current()='DateTime'">
+												<input type="text" style="margin-bottom: 10px;">
+												<xsl:attribute name="ng-change"><xsl:text>entityMemberChanged('</xsl:text><xsl:value-of select="./../@EntityName"/><xsl:text>','</xsl:text><xsl:value-of select="@MemberId"/><xsl:text>')</xsl:text></xsl:attribute>
+												<xsl:attribute name="ng-model"><xsl:text>properties.propertyMembersDict['</xsl:text><xsl:value-of select="./../@EntityName"/><xsl:text>_</xsl:text><xsl:value-of select="@MemberId"/><xsl:text>']</xsl:text></xsl:attribute>
+												<xsl:attribute name="ng-model-options"><xsl:text>{ debounce: { 'default': 500 } }</xsl:text></xsl:attribute>
+												<xsl:attribute name="datetime-picker" />
+												<xsl:attribute name="date">true</xsl:attribute>
+												<xsl:attribute name="time">true</xsl:attribute>
+												</input>
+											</xsl:when>
+											<xsl:otherwise>
+												<input type="text" maxlength="256" style="margin-bottom: 10px;">
+													<xsl:attribute name="ng-change"><xsl:text>entityMemberChanged('</xsl:text><xsl:value-of select="./../@EntityName"/><xsl:text>','</xsl:text><xsl:value-of select="@MemberId"/><xsl:text>')</xsl:text></xsl:attribute>
+													<xsl:attribute name="ng-model"><xsl:text>propertyMembersDict['</xsl:text><xsl:value-of select="./../@EntityName"/><xsl:text>_</xsl:text><xsl:value-of select="@MemberId"/><xsl:text>']</xsl:text></xsl:attribute>
+													<xsl:attribute name="ng-model-options"><xsl:text>{ debounce: { 'default': 500 } }</xsl:text></xsl:attribute>
+												</input>
+											</xsl:otherwise>
+										</xsl:choose>
+										<!-- <span class="font-color-secondary" ng-show="modelMember.Type">({{ modelMember.Type }})</span> -->
+									</div>
+								</xsl:for-each>
+								<xsl:if test="count(./bpm:Member) = 0">
+									<div style="margin-bottom: 10px;"><label>(Empty)</label></div>
+								</xsl:if>
+							</div>
+						</div>
+					</div>
+				</xsl:for-each>
+			</div>
+		</div>
+	</xsl:template>
+	
+	<!-- Replace ugly model or member name -->
+	<xsl:template name="friendly_name">
+		<xsl:param name="name"/>
+		<xsl:choose>
+			<xsl:when test="$name='entityName'"><xsl:text>Friendly Name</xsl:text></xsl:when>
+			<xsl:otherwise><xsl:value-of select="$name"/></xsl:otherwise>
+		</xsl:choose>
+	</xsl:template>
+	
+</xsl:stylesheet>

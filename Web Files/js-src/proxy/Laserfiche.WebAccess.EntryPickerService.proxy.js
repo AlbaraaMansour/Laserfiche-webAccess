@@ -1,0 +1,1 @@
+WSDefs.push({"Laserfiche.WebAccess.EntryPickerService":{"GetBreadCrumb":["repoName","folderId"],"GetEntryListing":["repoName","folderId","typeFilter"],"GetEntryName":["repoName","entryId"],"GetFolder":["repoName","folderId"],"GetFolderSuggestions":["repoName","path","maxSuggestions"]}});

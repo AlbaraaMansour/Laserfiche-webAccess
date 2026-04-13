@@ -1,0 +1,1 @@
+function ReopenFolderController(o,e,r){o.repo=r.r,o.id=r.id,o.description=r.description,o.start=function(){e.close(!0)},o.close=function(){e.close()}}ReopenFolderController.$inject=["$scope","$uibModalInstance","params"],dialogs.cp?dialogs.cp.register("ReopenFolderController",ReopenFolderController):dialogs.controller("ReopenFolderController",ReopenFolderController);

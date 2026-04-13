@@ -1,0 +1,1 @@
+WSDefs.push({"Laserfiche.WebAccess.GeneratePageService":{"Cancel":["repoName","generatorID"],"GeneratePDFPages":["repoName","documentId"],"GetStatus":["repoName","generatorID"],"Restart":["repoName","generatorID","password"]}});

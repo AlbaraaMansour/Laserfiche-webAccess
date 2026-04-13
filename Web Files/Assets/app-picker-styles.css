@@ -1,0 +1,287 @@
+#apppicker-menu-button {
+    height: 24px;
+    width: 24px;
+    padding: 15px;
+    position: fixed;
+    right: 210px;
+    top: 5px;
+}
+
+#appPickerHolder {
+    width: 36px;
+    height: 36px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+#appPickerTrigger {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+    font-size: 16px;
+    border: none;
+}
+
+#appPickerTrigger:hover {
+    background-color: var(--blueHover);
+}
+
+.app-picker-flex {
+    display: flex;
+    flex-direction: row;
+}
+
+.app-picker-flex-vertical {
+    display: flex;
+    flex-direction: column;
+}
+
+.app-picker-flex-item {
+    padding-left: 12.48px;
+    padding-right: 12.48px;
+    padding-top: 11px;
+    padding-bottom: 9px;
+}
+
+.app-picker-flex-wrap {
+    flex-wrap: wrap;
+}
+
+.app-picker-flex-layout-end-justified {
+    justify-content: flex-end;
+}
+
+.app-picker-flex-layout-center-justified {
+    justify-content: center;
+}
+
+.boxSizing {
+    box-sizing: border-box;
+}
+
+.app-picker-background-triangle {
+    border-color: transparent;
+    border-style: dashed dashed solid;
+    border-width: 0 10px 10px;
+    position: absolute;
+    right: 9px;
+    top: 38px;
+    z-index: 13;
+    height: 0;
+    width: 0;
+    border-bottom-color: rgba(188, 190, 192, .5);
+}
+
+.app-picker-foreground-triangle {
+    border-color: transparent;
+    border-bottom-color: white;
+    border-style: dashed dashed solid;
+    border-width: 0 10px 10px;
+    position: absolute;
+    right: 9px;
+    top: 42px;
+    z-index: 13;
+    height: 0;
+    width: 0;
+}
+
+body[dir="rtl"] .app-picker-background-triangle {
+    left: 9px;
+    right: unset;
+}
+
+body[dir="rtl"] .app-picker-foreground-triangle {
+    left: 9px;
+    right: unset;
+}
+
+#app-picker-dropdown {
+    position: fixed;
+    z-index: 99999;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+    border-radius: 2px;
+    background-color: #ffffff;
+    top: 48px;
+}
+
+body[dir="rtl"] #app-picker-dropdown {
+    left: -95px;
+    right: unset;
+}
+
+#app-picker-dropdown.lf-app-picker-responsive {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#app-picker-content-holder {
+    max-height: 630px;
+    overflow-y: auto;
+}
+
+.app-picker-content-holder-responsive {
+    max-height: 100vh !important;
+}
+
+#lf-app-picker-close-button {
+    position: fixed;
+    top: 2px;
+    right: 15px;
+    width: 34px;
+    height: 34px;
+    padding: 5px;
+    cursor: pointer;
+    align-items: center;
+    background-color: transparent;
+    font-size: 16px;
+    border: none;
+}
+
+#lf-app-picker-close-button:hover svg,
+#lf-app-picker-close-button:focus svg {
+    fill: gainsboro;
+}
+
+.app-category-title {
+    line-height: 40px;
+    height: 40px;
+    border-bottom: 1px solid;
+    border-color: rgba(0, 0, 0, .2);
+    font-size: 12px;
+    font-weight: bold;
+    padding: 0 20px;
+    color: rgba(51, 51, 51, .8);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden
+}
+
+.lf-app-category-responsive {
+    width: 100vw !important;
+}
+
+.lf-help-bar-responsive {
+    position: static;
+}
+
+.appTypeName {
+    width: 190px;
+    height: 20px;
+    padding-top: 4px;
+}
+
+#helpItemHolder {
+    background-color: #E0E0E0;
+}
+
+.app-picker-help-item {
+    height: 35px !important;
+    margin-bottom: 0 !important;
+    width: initial !important;
+    min-width: initial !important;
+}
+
+.app-picker-help-item .appBox {
+    width: 25px;
+    padding-right: 5px;
+}
+
+.app-picker-help-item .appIcon {
+    width: 20px !important;
+    height: 20px !important;
+    line-height: 20px !important;
+}
+
+.app-picker-help-item .app-picker-item-title {
+    color: #333;
+}
+
+.app-picker-item-title {
+    overflow: hidden;
+    flex: 1;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    max-height: 100%;
+    margin-left: 11px;
+}
+
+.appLink {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    font-family: 'Open Sans', sans-serif !important;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 17px;
+    color: black !important;
+    cursor: pointer;
+    text-decoration: none;
+    width: 100%;
+}
+
+.appLink:hover {
+    text-decoration: none;
+}
+
+.app-picker-item-holder {
+    height: 60px;
+    margin: 0 -12.48px;
+    padding: 5px 16px;
+}
+
+.app-picker-item-holder:hover {
+    background-color: #e8eff6;
+}
+
+.appTypeContainer {
+    width: 200px;
+    float: left;
+    color: #969696;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.appBox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 36px;
+    padding-right: 10px;
+}
+
+body[dir="rtl"] .appBox {
+    padding-right: 0;
+    padding-left: 10px;
+}
+
+.appIcon {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+}
+
+#multi-column-list {
+    display: block;
+    color: black;
+}
+
+.svg-icon.blue-icon {
+    fill: #017BB9;
+}
+
+.svg-icon.white-icon {
+    fill: #FFFFFF;
+}

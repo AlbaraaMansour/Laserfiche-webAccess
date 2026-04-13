@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:bpm="http://qaserver/bpm/mdwiki" exclude-result-prefixes="msxsl">
+	<xsl:output method="html" indent="yes" encoding="utf-8"/>
+	<xsl:param name="Role"></xsl:param>
+	<xsl:param name="State"></xsl:param>
+	
+	<xsl:template match="bpm:CaseView" name="CaseViewTemplate">
+		<style type="text/css">
+			.casePropRow > div, .casePropRow .caseProp {
+				display: inline-block;
+			}
+			.casePropRow .hideLabels .propLabel {
+				display: none;
+			}
+		</style>
+		
+		<div class="caseHeaderContainer" style="font-size: 15px;">
+			<div class="casePropRow" role="list">
+				<!-- EventLocation:City, EventLocation:State  -->
+				<div role="listitem">
+					<em>Location:&#160;&#160;</em>
+					<span class="hideLabels">
+						<xsl:apply-templates select="bpm:BusinessEntities/bpm:CustomProperty/bpm:BusinessEntity[@EntityName='EventLocation']/bpm:Member[@MemberName='City']"></xsl:apply-templates>
+						<xsl:text>,</xsl:text>
+						<xsl:apply-templates select="bpm:BusinessEntities/bpm:CustomProperty/bpm:BusinessEntity[@EntityName='EventLocation']/bpm:Member[@MemberName='State']"></xsl:apply-templates>
+					</span>
+				</div>&#160;&#160;&#160;
+				<!-- Duration:StartTime - Duration:EndTime -->
+				<div role="listitem">
+					<em>Date:&#160;&#160;</em>
+					<span class="hideLabels">
+						<xsl:apply-templates select="bpm:BusinessEntities/bpm:CustomProperty/bpm:BusinessEntity[@EntityName='Duration']/bpm:Member[@MemberName='StartTime']">
+							<xsl:with-param name="type">date</xsl:with-param>
+						</xsl:apply-templates>
+						<xsl:text>-</xsl:text>
+						<xsl:apply-templates select="bpm:BusinessEntities/bpm:CustomProperty/bpm:BusinessEntity[@EntityName='Duration']/bpm:Member[@MemberName='EndTime']">
+							<xsl:with-param name="type">date</xsl:with-param>
+						</xsl:apply-templates>
+					</span>
+				</div>&#160;&#160;&#160;
+				<!-- Vendor:Name -->
+				<div role="listitem">
+					<xsl:apply-templates select="bpm:BusinessEntities/bpm:CustomProperty/bpm:BusinessEntity[@EntityName='Vendor']/bpm:Member[@MemberName='Name']">
+					</xsl:apply-templates>
+				</div>&#160;&#160;&#160;
+				<!-- Assets? Yeah right... -->
+				<!--<div role="listitem">
+					<xsl:apply-templates select="bpm:BusinessEntities/bpm:CustomProperty/bpm:BusinessEntity[@EntityName='StockInfo']/bpm:Member[@MemberName='ShelfLocation']">
+					</xsl:apply-templates>
+				</div>-->
+			</div>
+		</div>
+	</xsl:template>
+
+	<!-- Display member -->
+	<xsl:template match="bpm:Member">
+		<xsl:param name="type"/>
+		<xsl:call-template name="plaintext">
+			<xsl:with-param name="type"><xsl:value-of select="$type" /></xsl:with-param>
+		</xsl:call-template>
+	</xsl:template>
+	
+	<!-- Display member and value as text -->
+	<xsl:template name="plaintext">
+		<xsl:param name="type"/>
+		<div class="caseProp plaintext">
+			<em class="propLabel">
+				<xsl:call-template name="friendly_name">
+					<xsl:with-param name="name"><xsl:value-of select="@MemberName"/></xsl:with-param>
+				</xsl:call-template>
+				<xsl:text>:&#160;&#160;</xsl:text>
+			</em>
+			<xsl:choose>
+				<xsl:when test="$type = 'date'">
+					<xsl:text>{{substr(properties.propertyMembersDict['</xsl:text><xsl:value-of select="./../@EntityName"/><xsl:text>_</xsl:text><xsl:value-of select="@MemberId"/><xsl:text>'], 0, 10) || '--'}}</xsl:text>
+				</xsl:when>
+				<xsl:otherwise>
+					<xsl:text>{{properties.propertyMembersDict['</xsl:text><xsl:value-of select="./../@EntityName"/><xsl:text>_</xsl:text><xsl:value-of select="@MemberId"/><xsl:text>'] || '--'}}</xsl:text>
+				</xsl:otherwise>
+			</xsl:choose>
+			<br/>
+		</div>
+	</xsl:template>
+	
+	<!-- Replace ugly model or member name -->
+	<xsl:template name="friendly_name">
+		<xsl:param name="name"/>
+		<xsl:choose>
+			<xsl:when test="$name='EventLocation'"><xsl:text>Location</xsl:text></xsl:when>
+			<xsl:when test="$name='City'"><xsl:text></xsl:text></xsl:when>
+			<xsl:when test="$name='State'"><xsl:text></xsl:text></xsl:when>
+			<xsl:when test="$name='StartTime'"><xsl:text></xsl:text></xsl:when>
+			<xsl:when test="$name='EndTime'"><xsl:text></xsl:text></xsl:when>
+			<xsl:when test="$name='Name'"><xsl:text>Vendor Name</xsl:text></xsl:when>
+			<xsl:otherwise><xsl:value-of select="$name"/></xsl:otherwise>
+		</xsl:choose>
+	</xsl:template>
+	
+</xsl:stylesheet>

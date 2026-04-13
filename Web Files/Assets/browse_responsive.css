@@ -1,0 +1,1182 @@
+﻿/* REPSONSIVE VIEW STYLING (PHONE AND TABLET) */
+
+div.modal {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.entryColor {
+  height:50px;
+}
+
+/*momentum scrolling in iOS*/
+.ngViewport { -webkit-overflow-scrolling: touch; }
+.fieldPaneDisplay {
+    -webkit-overflow-scrolling: touch;
+}
+
+@media screen and (max-width: 700px)    {
+    /*General body styling*/
+    div.EmailBasket,
+    div.DocuSignController {
+        margin-left: 0 !important;
+        width: 100% !important;
+        margin-right: 0 !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        max-height: 100% !important;
+        background-color: #f9f9f9;
+        min-width: 200px !important;
+        padding-top: 0px !important;
+        padding-bottom: 0px !important;
+    }
+    div.EmailBasket .modal-dialog,
+    div.DocuSignController .modal-dialog {
+        height: 100%;
+        width: 100% !important;
+    }
+    div.EmailBasket .modal-content,
+    div.DocuSignController .modal-content {
+        height: 100%;
+        width: 100% !important;
+    }
+    div.modal.EmailBasket .modal-header{
+        background-color: #f9f9f9;
+        padding: 20px;
+    }
+    div.modal.EmailBasket .modal-body{
+        height: 100%;
+        max-height: calc(100% - 160px);
+    }
+    div.modal.EmailBasket .modal-body-inner {
+        padding-top: 0;
+    }
+
+    /*Nav tabs styling*/
+    div.modal.EmailBasket .nav-tabs > li.active > a:hover,
+    div.modal.EmailBasket .nav > li > a:hover,  
+    div.modal.EmailBasket .nav > li > a:focus   {
+        background-color:transparent;
+    }
+    div.modal.EmailBasket .nav-tabs > li.active > a, 
+    div.modal.EmailBasket .nav-tabs > li.active > a:hover, 
+    div.modal.EmailBasket .nav-tabs > li.active > a:focus   {
+        background-color: #f9f9f9;
+        border: none;
+    }
+    div.modal.EmailBasket .nav.nav-tabs {
+        padding: 0px 20px;
+    }
+    
+    /*Footer buttons styling*/
+    div.modal.EmailBasket .modal-footer .btn-default    {
+        position: absolute;
+
+        left: 80px;
+    }
+    div.modal.EmailBasket .modal-footer .btn-primary    {
+        left: 10px;
+        position: absolute;
+    }
+    div.modal.EmailBasket .modal-footer .btn-link   {
+        right: 10px;
+        position: absolute;
+        left: initial;
+    }
+
+    /*EmailBasket-specific styling*/
+    div.modal.EmailBasket .emailGridOuterStyle {
+        width: calc(100% + 40px) !important;
+        margin-left: -20px;
+        height: 100% !important;
+    }
+    div.modal.EmailBasket .emailGridOuterStyle .gridToggle  {
+        background-color: white;
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        text-align: center;
+    }
+    div.modal.EmailBasket .emailGridStyle {
+        height: 100% !important;
+    }
+    div.modal.EmailBasket .emailEntryCell {
+        position: relative;
+    }
+    div.modal.EmailBasket .modal-body .ui-grid-viewport .ui-grid-canvas {
+        width: 100%;
+    }
+    div.modal.EmailBasket .modal-body .ui-grid-viewport .ui-grid-canvas .ui-grid-cell {
+        width: 100%;
+        max-width: none;
+    }
+    div.modal.EmailBasket .modal-body .emailEntryIcon {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+    }
+    /*div.modal.EmailBasket .modal-body .emailEntryIcon svg {
+        margin-left: 6px;
+        margin-top: 10px;
+    }*/
+    /* responsive RM quick view */
+    /*.recordsViewRefreshOuterDiv {
+        display: inline-block;
+        position: initial;
+        height: auto;
+        vertical-align: top;
+        margin-top: 1px;
+    }*/
+}
+
+/*AccessRightsController-specific styling*/
+
+div.AccessRightsController {
+    margin-left: 0 !important;
+    width: 100% !important;
+    margin-right: 0 !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    background-color: #f9f9f9;
+    padding-top: 0px !important;
+    padding-bottom:0px !important;
+}
+
+div.AccessRightsController .modal-dialog {
+    height: 100%;
+    width: 100% !important;
+}
+
+div.AccessRightsController .modal-content {
+    height: 100%;
+}
+
+
+div.modal.AccessRightsController .modal-header {
+    display:none;
+}
+
+div.modal.AccessRightsController .headerRow {
+    position: absolute;
+    opacity: 1;
+    z-index: 50;
+    top: 0;
+}
+
+div.modal.AccessRightsController .nav-tabs > li.active > a:hover,
+div.modal.AccessRightsController .nav > li > a:hover,  
+div.modal.AccessRightsController .nav > li > a:focus   {
+    background-color:transparent;
+}
+
+div.modal.AccessRightsController .nav.nav-tabs {
+    padding: 0px 20px;
+}
+div.modal.AccessRightsController .nav-tabs > li.arTab > a   {
+    border: none;
+}
+
+div.modal.AccessRightsController .modal-footer .btn-default {
+    position: absolute;
+    left: 80px;
+}
+
+div.modal.AccessRightsController .modal-footer .btn-primary {
+    left: 10px;
+    position: absolute;
+}
+
+div.modal.AccessRightsController .modal-footer .btn-link {
+    right: 10px;
+    position: absolute;
+    left: initial;
+}
+
+div.modal.AccessRightsController #arTabContainer,
+div.modal.AccessRightsController .changeRightsTable,
+div.modal.AccessRightsController #scopeLabel   {
+    margin-left: -20px !important;
+    padding:0 !important;
+    width: calc(100% + 40px) !important;
+}
+#accessRightTable > thead > tr > th,
+#accessRightTable > tbody > tr > td, 
+.changeRightsTable > table > thead > tr > th,
+.changeRightsTable > table > tbody > tr > td,
+#effectiverights > table > thead > tr > th,
+#effectiverights > div > table > tbody > tr > td   {
+    height: 40px;
+}
+#accessRightTable > thead > tr > th,
+#accessRightTable > tbody > tr > td, 
+.changeRightsTable > table > thead > tr > th.cellFirst,
+.changeRightsTable > table > tbody > tr > td.cellFirst   {
+    padding-left: 20px;
+}
+#accessRightTable > tbody > tr > td,
+div.modal.AccessRightsController .aceCheckboxesRow, 
+#effectiverights > div > table > tbody > tr > td   {
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+}
+#accessRightTable > tbody > tr.wasNew > td {
+    background-color:rgb(204, 233, 241);
+}
+div.modal.AccessRightsController #arTabContainer {
+    height: calc(100% - 70px) !important;
+    border: none;
+    border-bottom: 1px solid #fefefe;
+}
+div.modal.AccessRightsController .rightsContainer,
+div.modal.AccessRightsController #accessrights,
+div.modal.AccessRightsController #accessRightsContainer {
+    height: 100% !important;
+    width: 100%;
+}
+
+div.modal.AccessRightsController #accessRightTable,
+div.modal.AccessRightsController .tableElement  {
+    width: 100%;
+}
+div.modal.AccessRightsController #changeRightsContainer {
+    position:fixed !important;
+    padding:20px !important;
+    height:100% !important;
+    width: 100% !important;
+    top:0 !important;
+    left: 0 !important;
+    background-color: #f9f9f9 !important;
+}
+div.modal.AccessRightsController #trusteeName   {
+    vertical-align: middle;
+    padding-left: 10px;
+    font-weight: initial;
+    display: inline;
+}
+div.modal.AccessRightsController .changeRightsDivider {
+    margin-top: 10px;
+    border-color: #bdbdbd;
+    margin-left: -20px;
+    margin-right: -20px;
+}
+div.modal.AccessRightsController #changeRights > select {
+    width: 100% !important;
+}
+#effectiverights .showArrow {
+    margin-top: 4px;
+}
+#effectiverights .trusteePicker .selectedTrustee {
+    background-color: white;
+    width: 90%;
+    border:none;
+}
+#effectiverights .trusteePicker .pickedList {
+    background-color: white;
+}
+div.modal.AccessRightsController .erTable {
+    padding: initial 20px;
+    width: 100%;
+}
+div.modal.AccessRightsController .effectiveRightsError {
+    margin: 10px;
+}
+div.modal.AccessRightsController .trusteeAdder  {
+    position:fixed !important;
+    padding:20px !important;
+    height:100% !important;
+    width: 100% !important;
+    top: -5px !important;
+    left: 0 !important;
+    background-color: #f9f9f9 !important;
+    z-index: 51;
+}
+div.modal.AccessRightsController .trusteeAdder .trusteePicker .suggestionList   {
+    max-height: none;
+    margin-left: -20px;
+    width: calc(100% + 40px);
+    padding: 0;
+    box-shadow: none;
+}
+div.modal.AccessRightsController .trusteeAdder .trusteePicker .listHeader   {
+    height: 40px;
+    margin-left: -20px;
+    width: calc(100% + 40px);
+    background-color: var(--lfBackgroundGrey);
+    margin-top: 10px;
+    padding-top:5px;
+}
+
+#accessRightTable > thead > tr > th,
+#accessRightTable > tbody > tr > td, 
+.changeRightsTable > table > thead > tr > th,
+.changeRightsTable > table > tbody > tr > td,
+#effectiverights > table > thead > tr > th,
+#effectiverights > div > table > tbody > tr > td   {
+    height: 40px;
+    position: relative;
+}
+.changeRightsTable > table > tbody > tr > td,
+#effectiverights > div > table > tbody > tr > td   {
+    padding-top: 10px;
+}
+#accessRightTable .mobileHeader {
+    width: 16% !important;
+}
+.entryListingGridPane .EntryImage {
+    margin: 13px 10px 10px 4px;
+}
+.entryListingGridPane .entryListingGridStyle .entryColor {
+    height: 48px;
+}
+.entryListingGridPane .entryListingGridStyle .entryListingDisplayName {
+    top: 14px;
+}
+.entryListingDisplayName > a {
+    cursor: pointer;
+    color: initial;
+    text-decoration: initial;
+}
+
+.metadataPane   {
+    min-width: initial;
+}
+.simplifiedMetadata .fieldPane .checkboxRow > div {
+    padding-left: initial;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.fieldListing {
+    overflow-x: hidden;
+    padding-left: 5px;
+}
+
+.ngRow:hover:not(.selected), .use-background-color .ngRow:hover:not(.selected) {
+    background-color: initial;
+}
+
+#menuButton {
+    float:left; 
+    margin:2px;
+    padding:8px;
+}
+.has-bottom-stripe #menuButton {
+    padding-block: 6px;
+}
+.rtl #menuButton {
+    float:right; 
+}
+.metaButton:hover {
+    background-color: initial;
+}
+.metaButton.hoverPane:hover {
+    background-color: var(--blueHover);
+}
+.metaButton.hoverPane    {
+    background-color: var(--blueHover);
+}
+
+.selectionMode .metaButton.hoverPane    {
+    background-color: #d5d5d5;
+}
+
+.entryBrowserBreadcrumbInner .tooltip {
+    display: none !important;
+}
+.mobileFolderStringCount {
+    position: absolute; 
+    bottom: 0px;
+    font-size: 12px; 
+    color: gray; 
+    width: 200px;
+}
+.ltr .mobileFolderStringCount {
+    margin-left: 10px;
+}
+.rtl .mobileFolderStringCount {
+    margin-right: 10px;
+}
+.entryListingGridPane .ngSelectionCheckbox {
+    margin-left: 3px !important;
+}
+.entryListingGridPane .waicon22.ngSelectionCell.entryCheckbox {
+    margin: 12px 0 0 16px;
+    padding: 0;
+}
+.rtl .entryListingGridPane .waicon22.ngSelectionCell.entryCheckbox {
+    margin: 12px 16px 0 0;
+}
+.entryBrowserToolbar .navbar-toggle {
+    display:initial !important;
+    margin:0;
+}
+.navbar-toggle {
+    display: inline !important;
+    display: initial !important;
+    border: none;
+}
+.navbar-collapse {
+    height: auto;
+    border-top: 0;
+    box-shadow: none;
+    max-height: calc(100% - 62px);
+    padding-left:0;
+    padding-right:0;
+}
+.navbar-collapse.collapse {
+    display: block;
+    width: auto;
+    padding-bottom: 0;
+    overflow-y: scroll;
+}
+.navbar-collapse.in {
+    overflow-x: visible;
+}
+.ltr .navbar .brand  {
+    width: 40%;
+    min-width: initial;
+    margin-left:0px;
+}
+.rtl .navbar .brand {
+    margin-right: 0px;
+}
+.navbar {         
+    margin-right: 0;
+    margin-left: 0;
+    position: absolute;
+    left:0;
+    top:0;
+    height: 100%;
+    border-radius: 0px;
+}
+.navbar-fixed-top {
+    z-index: 1025;
+}
+.navbar.navbar-default {	
+    background-color: #f9f9f9;
+    min-width: 300px;
+    z-index:1060;
+}
+
+.navbar-nav,
+.navbar-nav > li,
+.navbar-left,
+.navbar-right,
+.navbar-header {
+    float:none !important;
+}
+
+.navbar hr {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-color: #ddd;
+}
+
+.navbar-right .dropdown-menu {left:0;right:auto;}
+.navbar-collapse .navbar-nav.navbar-right:last-child {
+    margin-right: 0;
+}
+.navbar-toggle .icon-bar {
+    background-color: #cccccc;
+}
+.navbar-nav > li.selected {
+    background-color: var(--pBlue);
+}
+.ltr .navbar-nav > li >a {
+    padding: 10px;
+    padding-left: 20px;
+    margin-left: 5px;
+    background-color: #f8f8f8;
+}
+.rtl .navbar-nav > li >a {
+    padding: 10px;
+    padding-right: 20px;
+    margin-right: 5px;
+    background-color: #f8f8f8;
+}
+.navbar-nav > li.selected > a {
+    font-weight: 600;
+}
+.ltr .navbar-nav > li.selected >a {
+    background-color: var(--lfRowSelected);
+}
+.rtl .navbar-nav > li.selected >a {
+    background-color: var(--lfRowSelected);
+}
+.navbar-nav > li {
+    padding: 0px;
+}
+
+.navbar-nav.folderCommands > li >a:hover {
+    background-color: var(--lfRowSelected) !important;
+}
+.navbar-nav.userCommands {
+    padding-bottom: 10px;
+}
+.navbar-nav.userCommands > li >a {
+    margin-left: 0;
+    padding-left: 25px;
+    color: #333333;
+}
+.navbar-nav.userCommands > li >a:hover {
+    background-color: initial !important;
+}
+.navbar-nav > li >a .containerName {
+    margin-left: 10px;
+    color: #333333;
+}
+.navbar-nav > li >a .containerName {
+    margin-left: 10px;
+    color: #333333;
+}
+.navbar-nav > li >a .respFolderIcon {
+    fill: #555555;
+}
+
+hr {
+    margin-bottom: 10px;
+    margin-top: 0;
+    border-color: #bdbdbd;
+}
+.responsiveRightToolbar {
+    float: right; 
+}
+.rtl .responsiveRightToolbar    {
+    float: left;
+}
+.mainMenu .responsiveRightToolbar .waicon18,
+.mainMenu .responsiveRightToolbar .waicon24  {
+    fill: white !important;
+}
+.respClearSelection {
+    float:left;
+    margin-top: 5px;
+}
+.rtl .respClearSelection {
+    float: right;
+}
+.entryBrowserRightToolbar.responsive {
+    display: inline-flexbox;
+    display: inline-flex;
+    display: -webkit-box;
+    /* float: right; */
+    right: 0;
+    top: 3px;
+    position: absolute;
+}
+.rtl .entryBrowserRightToolbar.responsive {
+    left: 0;
+    right: initial;
+}
+.entryBrowserToolbar .responsive {
+    display: table; 
+    width: 100%; 
+    position:absolute; 
+    top:0; 
+    padding:8px 10px; 
+    background-color:#E7F4F8;
+}
+.starred svg {
+    fill: #d4aa00 !important;
+}
+[lf-entry-listing-name-cell-phone] .btn.tbButton {
+    position: absolute;
+    top:3px;
+    height: 42px;
+    width: 50px;
+    background:transparent;
+    box-shadow:none;
+}
+.ltr [lf-entry-listing-name-cell-phone] .btn.tbButton {
+    right: 10px;
+}
+.rtl [lf-entry-listing-name-cell-phone] .btn.tbButton {
+    left: 10px;
+}
+.ui-grid-row .starred {
+    top: 12px;
+}
+.ui-grid-row .phoneStarred {
+    right: -5px;
+    top: 4px;
+}
+.rtl .ui-grid-row .phoneStarred {
+    left: -5px;
+    right: initial;
+}
+.mainMenu.responsive.selectionMode   {
+    padding: 4px inherit;
+    background-color: #FAFAFA;
+    color: black;
+    border-bottom: 1px solid #d5d5d5;
+}
+.mainMenu.responsive.selectionMode .selectedString  {
+    color: black;
+    padding: 5px 15px;
+    vertical-align: middle; 
+    font-size:16px; 
+    border-left: 1px solid var(--pBlue);
+    position: absolute;
+    left: 50px;
+    top: 4px;
+}
+.rtl .mainMenu.responsive.selectionMode .selectedString  {
+    border-right: 1px solid var(--pBlue);
+    border-left: none;
+    right: 50px;
+    left: initial;
+}
+.selectionWaicon18,
+.selectionWaicon24,
+.browseToolbarDiv.selectionMode .waicon18,
+.browseToolbarDiv.selectionMode .waicon24 {
+    fill: #646464;
+}
+.navbar-collapse > span > ul > li > a.respMenuOption {
+    color: #333333;
+}
+.ltr .navbar-submenu {
+    padding-left: 25px;
+}
+.rtl .navbar-submenu {
+    padding-right: 25px;
+}
+
+.browseToolbarDiv .dropdown.open button.iconography-primary:not([class*=" btn-"]):not([class^="btn-"]){
+    background-color: var(--blueHover);
+}
+
+.selectionMode .browseToolbarDiv .dropdown.open button.iconography-primary:not([class*=" btn-"]):not([class^="btn-"]){
+    background-color: #d5d5d5
+}
+.browseToolbarDiv button.iconography-primary:not([class*=" btn-"]):not([class^="btn-"]):active,
+.browseToolbarDiv button.iconography-primary:not([class*=" btn-"]):not([class^="btn-"]):hover{
+    background-color: transparent;
+}
+
+.browseToolbarDiv .toolbarOverflowMenu {
+    margin-top: 4px;
+}
+
+.contextMenu.overflowMenu.recentlyRestore .dropdown-menu {
+    width: 100%;
+}
+.mobileSubmenu li {
+    margin-bottom: 6px;
+}
+.mobileSubmenu li a {
+    padding: 3px 24px 3px 34px;
+    overflow: hidden;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+    position: absolute;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    top: 0;
+}
+
+
+/* Responsive search styling*/
+.respSearchContainer .navbar-default {
+    width: 100%;
+    height: 100%;
+    margin-bottom: 0px;
+    z-index: 1035;
+}
+.respSearchContainer .respSearchHeader {
+    height: 50px;
+    background-color: var(--pBlue);
+    border-bottom: 2px solid #E3E3E3;
+}
+.respSearchContainer .has-bottom-stripe .respSearchHeader {
+    border-bottom: 4px solid var(--lfTopBarColorStripe);
+}
+.respSearchContainer .respSearchHeader .backContainer {
+    width:50px;
+    height:50px;
+    display: inline-block;
+    padding:13px;
+}
+.rtl .respSearchContainer .respSearchHeader .backContainer {
+    -moz-transform: scaleX(-1);
+    -o-transform: scaleX(-1);
+    -webkit-transform: scaleX(-1);
+    transform: scaleX(-1);
+}
+
+.ltr .respSearchContainer .selectSearchesButton   {
+    z-index: 2;
+    position: absolute;
+    top: 60px;
+    left : 10px;
+}
+.rtl .respSearchContainer .selectSearchesButton   {
+    z-index: 2;
+    position: absolute;
+    top: 60px;
+    right : 10px;
+}
+.respSearchContainer .respSearchHeader .backContainer .waicon18{
+    fill: #FFFFFF;
+}
+.respSearchContainer .respSearchHeader .headerText {    
+    font-weight: bold;
+    color: #FFFFFF;
+    padding: 15px 0;
+    font-size: 16px;
+    vertical-align: middle;
+}
+.ltr .respSearchContainer .respSearchHeader .btn.btn-primary {
+    margin: 5px 10px 0 0;
+    float: right;
+    padding: 10px 75px;
+}
+.rtl .respSearchContainer .respSearchHeader .btn.btn-primary {
+    margin: 5px 0 0 25px;
+    float: left;
+    padding: 10px 75px;
+}
+.respSearchContainer .searchesContainer {
+    padding: 10px 10px 0 10px;
+    height: calc(100% - 150px);
+    height: -moz-calc(100% - 150px);
+    height: -webkit-calc(100% - 150px);
+    overflow: auto;
+}
+.searchesContainer .searchUIBlock {
+    background-color: white;
+    border: 1px solid #FEFEFE;
+    margin-bottom: 10px;
+}
+.respSearchContainer .respSearchFooter {
+    position: absolute;
+    height: 50px;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-top: 2px solid #E3E3E3;
+}
+.saveRespSearch {
+    position:absolute; 
+    left:20px; 
+    top:10px;
+}
+.rtl .saveRespSearch {
+    right:20px;
+    left: initial; 
+}
+.resetRespSearch {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    width: 50px;
+}
+.rtl .resetRespSearch   {
+    left: 20px;
+    right: initial;
+}
+.searchOptions {
+    height: 50px;
+    border-bottom: 2px solid #e3e3e3;
+}
+
+.searchOptions .searchPanelSavedSearchSelector {
+    margin-right:10px;
+    border: 1px solid transparent;
+    border-radius:3px;
+    padding: 4px 15px;
+    background-color: transparent;
+    margin-top:0;
+    position: absolute;
+    right: 0;
+    top: 60px;
+    z-index: 1;
+    width: 50%;
+}
+.rtl .searchOptions .searchPanelSavedSearchSelector {
+    margin-left:10px;
+    margin-right: 0;
+    left: 0;
+    right: initial;
+}
+#savedSearchList .currentSearchSelection {
+    max-width:150px; 
+    text-overflow:ellipsis; 
+    overflow:hidden; 
+    white-space:nowrap; 
+    padding-right: 10px;
+}
+.rtl #savedSearchList .currentSearchSelection {
+    padding-left: 10px;
+    padding-right: 0px;
+}
+#savedSearchList .dropdownArrow {
+    display: inline-block; 
+    position: absolute; 
+    top: 0;
+}
+.ltr  #savedSearchList .dropdownArrow {
+    right: -10px;
+}
+.rtl #savedSearchList .dropdownArrow {
+    left: -10px;
+}
+.searchOptions .searchPanelSavedSearchSelector #savedSearchList:hover,
+.searchOptions .searchPanelSavedSearchSelector #savedSearchList:focus   {
+    text-decoration: none;
+}
+.searchOptions .searchPanelSavedSearchSelector .pull-right > .dropdown-menu {
+    right: -25px;
+    max-width: 700px;
+    min-width: 200px;
+    text-align: left;
+}
+@media screen and (max-width: 700px) {
+    .searchOptions .searchPanelSavedSearchSelector .pull-right > .dropdown-menu {
+        max-width: 500px;
+    }
+}
+@media screen and (max-width: 500px) {
+    .searchOptions .searchPanelSavedSearchSelector .pull-right > .dropdown-menu {
+        max-width: 280px;
+    }
+}
+.searchOptions .searchPanelSavedSearchSelector .pull-right > .dropdown-menu > li > a{
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-wrap: break-word;
+}
+.searchesContainer .basicCheckInputLabelClass {
+    min-width: initial;
+    border: 1px solid #E3E3E3;
+    margin: 2px 4px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    vertical-align: top;
+}
+.searchesContainer .basicCheckInputLabelClass label{
+    margin-bottom: 0;
+}
+.searchesContainer .basicCheckInputLabelClass.disabled  {
+    opacity: 0.4;
+}
+.searchesContainer .basicCheckInputLabelClass.checked  {
+    border-color: var(--lfFocusBoxBorderBlue);
+}
+.searchesContainer .basicCheckInputLabelClass input[type=checkbox] {
+	display:none;
+}
+element.style {
+}
+
+/*Only in phone view, not in tablet view*/
+@media only screen and (max-device-width: 768px) {
+    .searchCheckboxLabel {
+        vertical-align: sub;
+    }
+}
+
+.basicCheckInputLabelClass input[type=checkbox] + label:before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+    margin-right: 8px;
+    background-color: white;
+    border: 1px solid #E3E3E3;
+    border-radius: 10px;
+}
+
+.rtl .basicCheckInputLabelClass input[type=checkbox] + label:before {
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+.basicCheckInputLabelClass input[type=checkbox]:checked + label:before {
+    /*content:url("images/svg_icons/checkmark.svg");*/
+    content: url('data:image/svg+xml;utf8,<svg version="1.1" id="check-bold" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 24 24" enable-background="new 0 0 24 24" xml:space="preserve"><polygon fill="#ffffff" points="9,14 5.8,11 3.4,13.4 9,19 20.3,7.8 17.9,5.3 "/></svg>');
+    background-color: var(--lfFocusBoxBorderBlue);
+    border: none;
+}
+
+.searchTypeLabel input[type=checkbox] + label:before {
+    position:absolute;
+    right: 15px;
+    margin-top: 5px;
+    content: "";  
+    display: inline-block;  
+    width: 18px;  
+    height: 18px;  
+    vertical-align:middle;
+    background-color: white;  
+    border: 1px solid #E3E3E3;
+    border-radius: 10px;  
+}
+.rtl .searchTypeLabel input[type=checkbox] + label:before   {
+    left: 15px;
+    right: initial;
+}
+.searchTypeLabel input[type=checkbox]:checked + label:before {
+    /*content:url("images/svg_icons/checkmark.svg");*/
+    content: url('data:image/svg+xml;utf8,<svg version="1.1" id="check-bold" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 24 24" enable-background="new 0 0 24 24" xml:space="preserve"><polygon fill="#ffffff" points="9,14 5.8,11 3.4,13.4 9,19 20.3,7.8 17.9,5.3 "/></svg>');
+    background-color: var(--lfFocusBoxBorderBlue); 
+    border: none;
+}
+
+.searchTypeLabel input[type=checkbox] {
+	display:none;
+}
+
+.searchTypeLabel:focus {
+    outline: none;
+}
+
+.searchSubTypeLabel input[type=checkbox] + label:before {
+    content: "";
+    position:absolute;
+    right: 15px;
+    margin-top: 5px;
+    display: inline-block;  
+    width: 18px;  
+    height: 18px;  
+    vertical-align:middle;
+    background-color: white;
+    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAxNi4wLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xIFRpbnkvL0VOIiAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEtdGlueS5kdGQiPg0KPHN2ZyB2ZXJzaW9uPSIxLjEiIGJhc2VQcm9maWxlPSJ0aW55IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiDQoJIHk9IjBweCIgd2lkdGg9IjE2cHgiIGhlaWdodD0iMTZweCIgdmlld0JveD0iMCAwIDE2IDE2IiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxnIGlkPSJfeDMxXzYtZG93bi1hcnJvdyI+DQoJPHBhdGggZmlsbD0iIzU1NTU1NSIgZD0iTTEyLjgzNiw2LjM0YzAuMjE5LTAuMjE1LDAuMjE5LTAuNTYzLDAtMC43NzdsLTAuODk2LTAuODljLTAuMjE5LTAuMjE0LTAuNTcyLTAuMjE0LTAuNzkxLDBMOC4wOTQsNy42NjcNCgkJTDUuMDM3LDQuNjczYy0wLjIxOS0wLjIxNS0wLjU3My0wLjIxNS0wLjc5MiwwTDMuMzUsNS41NjJjLTAuMjE5LDAuMjE1LTAuMjE5LDAuNTYzLDAsMC43NzdMOC4wOTQsMTFMMTIuODM2LDYuMzR6Ii8+DQo8L2c+DQo8L3N2Zz4NCg==');
+}
+
+.searchSubTypeLabel input[type=checkbox]:checked + label:before {
+    content: "";
+    color:white;
+    background-color: white; 
+    text-align:center;
+    font-size: 13px;
+    line-height:16px;
+    text-shadow:0px 0px 3px #eee;
+    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAxNi4wLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xIFRpbnkvL0VOIiAiaHR0cDovL3d3dy53My5vcmcvR3JhcGhpY3MvU1ZHLzEuMS9EVEQvc3ZnMTEtdGlueS5kdGQiPg0KPHN2ZyB2ZXJzaW9uPSIxLjEiIGJhc2VQcm9maWxlPSJ0aW55IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiDQoJIHk9IjBweCIgd2lkdGg9IjE2cHgiIGhlaWdodD0iMTZweCIgdmlld0JveD0iMCAwIDE2IDE2IiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxnIGlkPSJfeDMxXzYtdXAtYXJyb3ciPg0KCTxwYXRoIGZpbGw9IiM1NTU1NTUiIGQ9Ik0zLjM1LDkuNjZjLTAuMjE5LDAuMjE1LTAuMjE5LDAuNTYzLDAsMC43NzdsMC44OTYsMC44OWMwLjIxOSwwLjIxNCwwLjU3MiwwLjIxNCwwLjc5MSwwbDMuMDU2LTIuOTk0DQoJCWwzLjA1NywyLjk5NGMwLjIxOSwwLjIxNSwwLjU3MywwLjIxNSwwLjc5MiwwbDAuODk2LTAuODg5YzAuMjE5LTAuMjE1LDAuMjE5LTAuNTYzLDAtMC43NzdMOC4wOTIsNUwzLjM1LDkuNjZ6Ii8+DQo8L2c+DQo8L3N2Zz4=');
+}
+
+.searchSubTypeLabel input[type=checkbox] {
+	display:none;
+}
+
+.searchSubTypeLabel:focus {
+    outline: none;
+}
+
+.respSearchContainer button.oneColumn {
+    width: initial;
+}
+.respSearchContainer .oneColumn .oneColumn{
+    width: 100%;
+}
+.searchUIBlock .oneColumn input[type="text"].picker {
+    width: calc(100% - 64px) !important;
+    width:-webkit-calc(100% - 64px) !important;
+    width: -moz-calc(100% - 64px) !important;
+}
+.AddSearchesController .modal-body-inner {
+    padding: 0;
+}
+.AddSearchesController {
+    z-index: 1100 !important;
+}
+.AddSearchesController .modal-dialog {
+    width: 300px;
+}
+.CancelSearchController .modal-dialog {
+    z-index: 1050;
+    max-width: 250px;
+    width: 250px;
+}
+
+.hitsButton {
+    position: absolute;
+    border-radius: 20px;
+    top: 7px;
+    background-color: #F1F1F1;
+    padding: 4px 10px;
+    color: #4F8CC0;
+    font-weight: 600;
+    font-size: 12px;
+    min-width: 100px;
+    text-align: center;
+}
+
+.selectedHits {
+    background-color: #CCE9F1;
+    padding: 4px 30px;
+    position: absolute;
+    right: 10px;
+    border: 1px solid #4F8CC0;
+    border-radius: 15px;
+    top: 10px;
+    color: #4F8CC0;
+    font-size: 12px;
+    min-width: 100px;
+    text-align: center;
+}
+
+.loadingHits    {
+    position: absolute;
+    right: 10px;
+    top: 7px;
+}
+
+.entryListingGridPane.hasContextHits .entryListingGridStyle {
+    bottom: 0;
+}
+
+.hitsButton:focus {
+    background-color: red;
+}
+
+.searchMode .entryBrowserToolbar {
+    height: 40px; 
+}
+
+@media screen and (max-width:360px) {
+    .searchMode .entryBrowserToolbar {
+        height: 69px; 
+    }
+}
+
+.SaveSearchController input[type=text], .SaveSearchController select,
+.SaveColumnProfileController input[type=text], .SaveColumnProfileController select {
+    width: 100%;
+}
+
+
+/* BP styling for phone */
+@media screen and (max-width: 768px)    {
+    .StartBpController .bpListingRow.hasDetails {
+        height: 80px;
+        max-height: 80px;
+    }
+    .StartBpController .bpListingRow.hasDetails.focus   {
+        height: auto;
+        max-height: none;
+        height: initial;
+        max-height: initial;
+        overflow: initial;
+    }
+    .bpListingRow .bpName {
+          white-space: nowrap;
+          text-overflow:ellipsis;
+    }
+    .bpListingRow .bpDetails {
+        overflow:hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        padding: 0 20px 10px 20px;
+    }
+    .StartBpController .bpDetailsCell   {
+        padding-top:12px;
+    }
+    .StartBpController .bpStarCell {
+        padding: 13px 10px 13px 10px;
+    }
+    .StartBpController .bpStartButtonCell {
+        position: absolute;
+        right: 0;
+        top: 0;
+    }
+    .rtl .StartBpController .bpStartButtonCell {
+        right: initial;
+        left: 0;
+    }
+    .bpNameIcon {
+        width: 30px;
+    }
+
+    .bpNameTitle {
+        width: calc(100% - 30px)
+    }
+}
+/* end BP styling for phone */
+
+.respRefresh.recordsViewRefreshOuterDiv {
+    display: inline-block;
+    position: initial;
+    margin-right: 5px;
+}
+
+#mainContainer:not(.desktopView) .recordsViewBreadcrumb .firstBreadcrumb {
+    width: 250px !important;
+}
+@media screen and (min-width: 1000px) {
+    #mainContainer:not(.desktopView) .recordsViewSelectDiv {
+        left: 270px !important;
+    }
+    .rtl #mainContainer:not(.desktopView) .recordsViewSelectDiv {
+        right: 270px !important;
+    }
+}
+
+/* end RM quick access styling for phone */
+
+/* Keey preview toolbar persistent on mobile. Don't show only on hover */
+.previewPaneToolbar {
+    display: block !important;
+}
+.previewPageSelector {
+    display: block !important;
+}
+
+.dropdown-submenu:hover > a:not([disabled]), .dropdown-submenu:focus > a:not([disabled]), .dropdown-menu > li:not(.disabled) > a:hover, .dropdown-menu > li:not(.disabled) > a:focus {
+    background-color: transparent;
+}
+
+.modal.ColumnSelector {
+    max-width: 100%;
+}
+.modal.ColumnSelector li    {
+    background-color: transparent !important;
+}
+.modal.ColumnSelector li.highlighted    {
+    background-color: var(--lfRowSelected) !important;
+}
+#ColPickerLeftList li.ng-click-active   {
+    border: 1px solid var(--pBlue);
+}
+#ColPickerRightList {
+    margin-top: 0;
+}
+.modal.ColumnSelector .columnPickerList {
+    height: 338px;
+}
+
+.ltr .modal.ColumnSelector .reorderButtons   {
+    margin-left: 5px;
+    margin-bottom: 2px;
+}
+.rtl .modal.ColumnSelector .reorderButtons   {
+    margin-right: 5px;
+    margin-bottom: 2px;
+}
+
+/* Export Dialog */
+.ExportDocumentController .modal-body .section .briefcaseOption {
+    margin-bottom: 8px;
+}
+.ltr .ExportDocumentController .briefcasePassword {
+    margin-left: 22px;
+}
+.rtl .ExportDocumentController .briefcasePassword {
+    margin-right: 22px;
+}
+@media screen and (max-width: 700px) {
+    div.modal.ExportDocumentController {
+        max-width: 100%;
+    }
+
+    .ExportDocumentController .modal-dialog {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+/* End Export Dialog */
+

@@ -1,0 +1,1 @@
+function LinkGroupCommentController(o,n,r){o.okClick=function(){n.close({comment:o.comment})}}LinkGroupCommentController.$inject=["$scope","$uibModalInstance","params"],dialogs.cp?dialogs.cp.register("LinkGroupCommentController",LinkGroupCommentController):dialogs.controller("LinkGroupCommentController",LinkGroupCommentController);

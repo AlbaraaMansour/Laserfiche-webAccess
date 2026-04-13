@@ -1,0 +1,3 @@
+<FederatedSearchColumns>
+	<Mapping LaserficheColumn="TemplateName" WindowsColumn="System.Category" Type="String" />
+</FederatedSearchColumns>

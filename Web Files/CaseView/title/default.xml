@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:bpm="http://qaserver/bpm/mdwiki" exclude-result-prefixes="msxsl">
+	<xsl:output method="html" indent="yes" encoding="utf-8"/>
+	<xsl:param name="Role"></xsl:param>
+
+	<xsl:template match="bpm:CaseView" name="CaseViewTemplate">
+		<style type="text/css">
+			.caseTag {
+				display: inline-block;
+				font-size: 14px;
+				background-color: #fff;
+				border: 1px solid #ccc;
+				border-radius: 4px;
+				padding: 0 9px;
+				vertical-align: top;
+				font-weight: normal;
+			}
+		</style>
+		<span style="white-space: normal">
+			<xsl:text>{{customTitleModel.name}}</xsl:text>
+		</span>
+		<xsl:text>&#160;&#160;&#160;</xsl:text>
+		<span ng-show="customTitleModel.caseInfo.CaseType &amp;&amp; customTitleModel.caseInfo.CaseType.CaseTags &amp;&amp; customTitleModel.caseInfo.CaseType.CaseTags.length" style="white-space: normal">
+			<div class="caseTag" ng-repeat="tag in customTitleModel.caseInfo.CaseType.CaseTags" ng-show="tag.CaseHasTag">
+				<xsl:text>{{tag.Name}}</xsl:text>
+			</div>
+		</span>
+		<xsl:text>&#160;&#160;</xsl:text>
+		<span class="font-color-secondary" style="font-size: 12px;">
+			<span><xsl:text>{{customTitleModel.caseInfo &amp;&amp; customTitleModel.caseInfo.Description}}</xsl:text></span>
+		</span>
+	</xsl:template>
+
+</xsl:stylesheet>

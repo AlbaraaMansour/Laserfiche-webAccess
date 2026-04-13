@@ -1,0 +1,2 @@
+<%@ Page Language="C#" AutoEventWireup="false" CodeBehind="BriefcaseSignatureImage.aspx.cs" Inherits="Laserfiche.WebAccess.BriefcaseSignatureImage" %>
+<% // Laserfiche  - Copyright(c) 2009-2013 Compulink Management Center, Inc. %>

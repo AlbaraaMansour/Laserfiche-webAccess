@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<QuickBarDefinitions>
+	<BrowseQuickBar>
+		<QuickBarItem>
+			<Action>Scan</Action>
+		</QuickBarItem>
+		<QuickBarItem>
+			<Action>Fields</Action>
+		</QuickBarItem>
+		<QuickBarItem>
+			<Action>ExportEfile</Action>
+		</QuickBarItem>
+		<QuickBarItem>
+			<Action>ExportPDF</Action>
+		</QuickBarItem>
+		<QuickBarItem>
+			<Action>ExportBrief</Action>
+		</QuickBarItem>
+		<QuickBarItem/>
+		<QuickBarItem>
+			<Action>Rename</Action>
+		</QuickBarItem>
+		<QuickBarItem>
+			<Action>Delete</Action>
+		</QuickBarItem>
+		<QuickBarItem>
+			<Action>UpFolder</Action>
+		</QuickBarItem>
+		<QuickBarItem>
+		  <Action>Refresh</Action>
+		</QuickBarItem>
+	</BrowseQuickBar>
+	<DocumentQuickBar>
+		<QuickBarItem ShowText="true">
+			<Action>Save</Action>
+		</QuickBarItem>
+		<QuickBarItem/>
+		<QuickBarItem>
+			<Action>Scan</Action>
+		</QuickBarItem>
+		<QuickBarItem/>
+		<QuickBarItem>
+			<Action>Selection</Action>
+		</QuickBarItem>
+		<QuickBarItem>
+			<Action>Pan</Action>
+		</QuickBarItem>
+		<QuickBarItem>
+			<Action>Zoom</Action>
+		</QuickBarItem>
+		<QuickBarItem/>
+		<QuickBarItem>
+			<Action>Highlight</Action>
+		</QuickBarItem>
+		<QuickBarItem>
+			<Action>Redaction</Action>
+		</QuickBarItem>
+		<QuickBarItem>
+			<Action>StickyNote</Action>
+		</QuickBarItem>
+		<QuickBarItem>
+			<Action>Stamp</Action>
+		</QuickBarItem>
+	</DocumentQuickBar>
+  <MetadataQuickBar>
+    <QuickBarItem ShowText="true">
+      <Action>SaveMetadata</Action>
+    </QuickBarItem>
+    <QuickBarItem/>
+    <QuickBarItem ShowText="true">
+      <Action>RevertMetadata</Action>
+    </QuickBarItem>
+  </MetadataQuickBar>
+  <VersioningQuickBar>
+    <QuickBarItem >
+      <Action>FIELDS_VERSION</Action>
+    </QuickBarItem>
+    <QuickBarItem/>
+    <QuickBarItem ShowText="true">
+      <Action>EDIT_DETAILS</Action>
+    </QuickBarItem>
+    <QuickBarItem ShowText="true">
+      <Action>COMPARE_CHANGES</Action>
+    </QuickBarItem>
+    <QuickBarItem ShowText="true">
+      <Action>EMAIL_VERSION_EDOCS</Action>
+    </QuickBarItem>
+    <QuickBarItem ShowText="true">
+      <Action>EMAIL_VERSION_PAGES</Action>
+    </QuickBarItem>
+    <QuickBarItem/>
+    <QuickBarItem ShowText="true">
+      <Action>REVERT_TO_VERSION</Action>
+    </QuickBarItem>
+    <QuickBarItem >
+      <Action>DELETE_VERSION</Action>
+    </QuickBarItem>
+    <QuickBarItem >
+      <Action>COPY_VERSION</Action>
+    </QuickBarItem>
+    <QuickBarItem/>
+    <QuickBarItem ShowText="true">
+      <Action>SIGN_VERSION</Action>
+    </QuickBarItem>
+    <QuickBarItem ShowText="true">
+      <Action>VIEW_VERSION_SIGNATURES</Action>
+    </QuickBarItem>
+    <QuickBarItem/>
+    <QuickBarItem ShowText="true">
+      <Action>UPLOAD_NEW_VERSION</Action>
+    </QuickBarItem>
+    <QuickBarItem >
+      <Action>RefreshVersionGrid</Action>
+    </QuickBarItem>
+  </VersioningQuickBar>
+
+  <DigitalSignaturesQuickBar>
+    <QuickBarItem ShowText="true">
+      <Action>RefreshMetadata</Action>
+    </QuickBarItem>
+    <QuickBarItem/>
+    <QuickBarItem ShowText="true">
+      <Action>SIGN_DOCUMENT</Action>
+    </QuickBarItem>
+    <QuickBarItem ShowText="true">
+      <Action>VALIDATE_ALL_DOC_SIGNATURES</Action>
+    </QuickBarItem>
+	<!--
+    <QuickBarItem ShowText="true">
+      <Action>VALIDATE_SELECTED_DOC_SIGNATURES</Action>
+    </QuickBarItem>
+	-->
+	<!--
+    <QuickBarItem ShowText="true">
+      <Action>VIEW_CERTIFICATE</Action>
+    </QuickBarItem>
+	-->
+    <QuickBarItem ShowText="true">
+      <Action>REMOVE_SIGNATURE</Action>
+    </QuickBarItem>
+  </DigitalSignaturesQuickBar>
+</QuickBarDefinitions>

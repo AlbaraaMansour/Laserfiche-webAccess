@@ -1,0 +1,1 @@
+WSDefs.push({"Laserfiche.WebAccess.OfficeWebAppsService":{"GetHostEditUrl":["repository","docId","extension"],"GetWopiAccessToken":["repository","docId","version","ttl"],"GetWopiClientUrl":["repository","docId","version","extension","wopiAction","readOnly"]}});

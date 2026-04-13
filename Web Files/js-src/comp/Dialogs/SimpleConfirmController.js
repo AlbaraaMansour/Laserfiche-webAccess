@@ -1,0 +1,1 @@
+function SimpleConfirmController(o,l,r){o.close=function(o){l.close(o)}}SimpleConfirmController.$inject=["$scope","$uibModalInstance","params"],dialogs.cp?dialogs.cp.register("SimpleConfirmController",SimpleConfirmController):dialogs.controller("SimpleConfirmController",SimpleConfirmController);

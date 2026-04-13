@@ -1,0 +1,1 @@
+WSDefs.push({"Laserfiche.WebAccess.PropertiesService":{"GetPageInfo":["repoName","documentId","start","end"],"IsValidTrusteeName":["repoName","trusteeName"],"SavePropertyChanges":["repoName","entryId","changes"]}});

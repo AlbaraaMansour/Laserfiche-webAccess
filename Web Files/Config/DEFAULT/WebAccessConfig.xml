@@ -1,0 +1,21 @@
+<WebAccessConfiguration>
+  <RepositoryList />
+  <MailSettings />
+  <WatermarkSettings />
+  <LoggingOptions>
+    <EventLogLevel>CRITICAL</EventLogLevel>
+    <TraceLogLevel>0</TraceLogLevel>
+  </LoggingOptions>
+  <ExportSettings/>
+  <FastMetadataSettings FastMetadataThreshold="10" />
+  <DocViewerSettings Force8BitTiles="False" />
+  <ImageCache MaxCacheSize="53687091200" UserCacheLimit="10" ImageExpiration="120"/>
+  <Authentication CookieAuthentication="Disabled"/>
+  <WebSecurity ExceptionDetailLevel="Normal" />
+  <ExternalLinks>
+    <MobileServer></MobileServer>
+  </ExternalLinks>
+  <LicenseManagerSettings>
+    <UseAlternativeLicenseManagerService Enabled="" />
+  </LicenseManagerSettings>
+</WebAccessConfiguration>

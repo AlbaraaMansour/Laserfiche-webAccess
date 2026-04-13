@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebAccessConfiguration SchemaVersion="2">
+  <RepositoryList>
+    <Repository Name="Trainer" Server="localhost" UseSSL="False" IsVisible="1" Default="True" Guid="bdca6948-774a-4464-9a1b-c77d6bae754b">
+      <RepositoryTrusteeList />
+    </Repository>
+  </RepositoryList>
+  <MailSettings />
+  <WatermarkSettings />
+  <LoggingOptions>
+    <EventLogLevel>CRITICAL</EventLogLevel>
+    <TraceLogLevel>0</TraceLogLevel>
+    <EventLogDirectory>
+    </EventLogDirectory>
+    <LogRolloverBytes>
+    </LogRolloverBytes>
+    <MaxLogAgeDays>
+    </MaxLogAgeDays>
+    <RepositoryAccessTracePath>
+    </RepositoryAccessTracePath>
+    <WATracePath>
+    </WATracePath>
+  </LoggingOptions>
+  <ExportSettings />
+  <FastMetadataSettings FastMetadataThreshold="10" />
+  <DocViewerSettings Force8BitTiles="False" />
+  <ImageCache MaxCacheSize="53687091200" UserCacheLimit="10" ImageExpiration="120" />
+  <Authentication CookieAuthentication="Disabled" />
+  <WebSecurity ExceptionDetailLevel="Normal" />
+  <ExternalLinks>
+    <MobileServer>
+    </MobileServer>
+    <AuditTrailServer Enabled="false">
+    </AuditTrailServer>
+    <AnalyticsServer Enabled="false">
+    </AnalyticsServer>
+    <ACSServer Enabled="false">
+    </ACSServer>
+  </ExternalLinks>
+  <LicenseManagerSettings>
+    <UseAlternativeLicenseManagerService Enabled="false" />
+    <LicenseManagerServerAddress value="localhost" />
+    <UseSsl value="false" />
+  </LicenseManagerSettings>
+  <BaseUrl>
+  </BaseUrl>
+  <DocuSignSettings />
+  <LFDSSettings />
+  <OfficeWebAppsSettings />
+  <Ldps>
+    <LDPSMaxPage>
+    </LDPSMaxPage>
+    <LDPSExclusionTypeList>
+    </LDPSExclusionTypeList>
+  </Ldps>
+  <LfWopiServerSettings />
+  <HttpsSettings />
+  <SecurityHeader />
+  <WebAdminIntegrationSettings />
+  <Security />
+  <ImageSizeSettings />
+  <WXSettings />
+  <DistributedProcessingSettings />
+  <SocialBPMSettings />
+  <SocialBPMIDList />
+  <BPMServerSettings />
+  <DocViewerRefreshSettings />
+  <FolderBrowserRefreshSettings />
+  <CloudImportServicesSettings />
+  <FileShareSettings />
+  <OfficeAddinsSettings />
+  <MapIntegrationSettings />
+</WebAccessConfiguration>

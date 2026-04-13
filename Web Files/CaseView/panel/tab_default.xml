@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:bpm="http://qaserver/bpm/mdwiki" exclude-result-prefixes="msxsl">
+	<xsl:output method="html" indent="yes" encoding="utf-8"/>
+	<xsl:param name="Role"></xsl:param>
+
+	<xsl:template match="bpm:CaseView" name="CasePanelViewTemplate">
+		<style type="text/css">
+			.outerDiv {
+				margin-top: 10px;
+			}
+			.tabLayoutDiv {
+				width: 100%;
+			}
+			.tabLayoutDiv .btn.btn-link {
+				padding: 2px;
+			}
+			.entitiesDiv {
+				padding: 20px;
+				background-color: #fafafa; 
+				width: 69%;
+			}
+			.entitiesDiv, .imageDiv {
+				display: inline-block;
+				vertical-align: top;
+			}
+			.imageDiv {
+				width: 30%;
+				min-width: 100px;
+			}
+			.tabLayoutDiv .dialogTab {
+				background-color: #efefef;
+				border-color: #ccc;
+				border-top: 1px solid #ccc;
+			}
+			.tabLayoutDiv .dialogTab {
+				padding: 0;
+			}
+			.tabLayoutDiv .dialogTab.nav-tabs > li.active {
+				background-color: #fafafa; 
+				border-left: 1px solid #ccc;
+				border-right: 1px solid #ccc;
+				font-weight: 600;
+			}
+			.tabLayoutDiv .dialogTab.nav-tabs > li:not(.active):hover {
+				background-color: #ddd;
+			}
+			.tabLayoutDiv .dialogTab.nav-tabs > li.active a,
+			.tabLayoutDiv .dialogTab.nav-tabs > li:hover a {
+				color: #202020;
+			}
+			.tabLayoutDiv .dialogTab.nav-tabs > li > a, 
+			.tabLayoutDiv .dialogTab.nav-tabs > li > a:hover, 
+			.tabLayoutDiv .dialogTab.nav-tabs > li > a:focus {
+				margin: 0 !important;
+				padding: 12px 10px !important;
+			}
+			.tabLayoutDiv .dialogTab.nav-tabs > li > a::before {
+				background-color: #fafafa;
+				transform: none !important;
+				transition: none !important;
+				margin-left: -11px;
+				margin-bottom: -2px;
+				width: 102%;
+			}
+			.rtl .tabLayoutDiv .dialogTab.nav-tabs > li > a::before {
+				margin-right: -18px;
+			}
+			.tabLayoutDiv .dialogTab.nav-tabs > li:first-child {
+				margin-left: 20px;
+			}
+			.rtl .tabLayoutDiv .dialogTab.nav-tabs > li:first-child {
+				margin-right: 20px;
+			}
+			.tabLayoutDiv .dialogTab.nav-tabs > li > a {
+				margin-top: 4px;
+			}
+			.entitiesDiv .entityMember input {
+				width: 100%;
+			}
+			.entitiesDiv .entityMember .btn {
+				margin-bottom: 5px;
+			}
+		</style>
+		<div class="outerDiv">
+			<!-- Tab layout -->
+			<div class="tabLayoutDiv">
+				<xsl:if test="count(./bpm:BusinessEntities/*/bpm:BusinessEntity) > 0">
+				<!-- Navigation tabs, one tab per entity -->
+				<ul class="dialogTab nav nav-tabs" role="tablist">
+					<xsl:for-each select="./bpm:BusinessEntities/*/bpm:BusinessEntity">
+						<li role="tab">
+							<xsl:attribute name="class">
+								<xsl:choose>
+									<xsl:when test="position() = 1"><xsl:text>active</xsl:text></xsl:when>
+									<xsl:otherwise></xsl:otherwise>
+								</xsl:choose>
+							</xsl:attribute>
+							<xsl:attribute name="id">
+								<xsl:value-of select="@EntityName"/><xsl:text>Li</xsl:text> 
+							</xsl:attribute>
+							<a data-toggle="tab">
+								<xsl:attribute name="id">
+									<xsl:value-of select="@EntityName"/><xsl:text>TabLabel</xsl:text> 
+								</xsl:attribute>
+								<xsl:attribute name="href">
+									<xsl:text>#</xsl:text><xsl:value-of select="@EntityName"/> 
+								</xsl:attribute>
+								<xsl:call-template name="friendly_name">
+									<xsl:with-param name="name"><xsl:value-of select="@EntityName"/></xsl:with-param>
+								</xsl:call-template>
+							</a>
+						</li>
+					</xsl:for-each>
+				</ul>
+				</xsl:if>
+				<!-- Tab content for each entity -->
+				<div class="entitiesDiv tab-content general-padding" role="document" style="border-top: none;">
+					<xsl:for-each select="./bpm:BusinessEntities/*/bpm:BusinessEntity">
+						<div role="tabpanel">
+							<xsl:attribute name="class">
+								<xsl:choose>
+									<xsl:when test="position() = 1"><xsl:text>tab-pane active</xsl:text></xsl:when>
+									<xsl:otherwise>tab-pane</xsl:otherwise>
+								</xsl:choose>
+							</xsl:attribute>
+							<xsl:attribute name="id">
+								<xsl:value-of select="@EntityName"/>
+							</xsl:attribute>
+							<div class="section" role="presentation">
+								<xsl:choose>
+									<xsl:when test="count(bpm:Member) &lt; 1">
+										<div style="margin-bottom: 10px;">
+											<label>(Empty)</label>
+										</div>
+									</xsl:when>
+									<xsl:otherwise>
+										<div class="entityMembers">
+											<xsl:apply-templates select="bpm:Member"></xsl:apply-templates>
+										</div>
+									</xsl:otherwise>
+								</xsl:choose>
+							</div>
+						</div>
+					</xsl:for-each>
+					<!-- No entities -->
+					<xsl:if test="count(./bpm:BusinessEntities/*/bpm:BusinessEntity) = 0">
+						<span lf-localize="NO_CASE_FIELDS" style="font-size: 16px" />
+					</xsl:if>
+				</div>
+				<div class="imageDiv general-padding" style="cursor: pointer;">
+					<xsl:attribute name="ng-click"><xsl:text>uploadCaseLogo('</xsl:text><xsl:value-of select="./../@EntityModelId"/><xsl:text>','</xsl:text><xsl:value-of select="@MemberId"/><xsl:text>')</xsl:text></xsl:attribute>
+					<img id="CaseImage" style="max-width: 100%">
+						<xsl:attribute name="ng-src"><xsl:text>{{getImgSrc()}}</xsl:text></xsl:attribute>
+					</img>
+				</div>
+			</div>
+		</div>
+	</xsl:template>
+	
+	<!-- Display member as an input box or file options -->
+	<!-- Insert bpm:Member template ->
+	
+	<!-- Replace ugly model or member name -->
+	<xsl:template name="friendly_name">
+		<xsl:param name="name"/>
+		<xsl:choose>
+			<xsl:when test="$name='entityName'"><xsl:text>Friendly Name</xsl:text></xsl:when>
+			<xsl:otherwise><xsl:value-of select="$name"/></xsl:otherwise>
+		</xsl:choose>
+	</xsl:template>
+</xsl:stylesheet>

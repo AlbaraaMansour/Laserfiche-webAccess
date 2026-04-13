@@ -1,0 +1,1 @@
+WSDefs.push({"Laserfiche.WebAccess.MFUWebService":{"GetUploadedMsgEntry":[],"GetUploadedNonMsgEntry":[],"ImportSetup":["repoName","user","folderID"],"IsCompleted":[],"SetComplete":["b"],"Upload":["file","repoName","fileName","folderID"]}});

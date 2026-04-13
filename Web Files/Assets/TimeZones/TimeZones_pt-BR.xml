@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TimeZones>
+  <TimeZone Label="Linha de Data Internacional Oeste" Name="Dateline Standard Time" Offset="-720" OlsonTZ="Etc/GMT+12"/>
+  <TimeZone Label="Tempo Universal Coordenado-11" Name="UTC-11" Offset="-660" OlsonTZ="Etc/GMT+11"/>
+  <TimeZone Label="Samoa" Name="Samoa Standard Time" Offset="-660" OlsonTZ="Pacific/Samoa"/>
+  <TimeZone Label="Havaí" Name="Hawaiian Standard Time" Offset="-600" OlsonTZ="Pacific/Honolulu"/>
+  <TimeZone DST="60" Label="Alasca" Name="Alaskan Standard Time" Offset="-540" OlsonTZ="America/Anchorage"/>
+  <TimeZone DST="60" Label="Hora do Pacífico (E.U. Canadá)" Name="Pacific Standard Time" Offset="-480" OlsonTZ="America/Los_Angeles"/>
+  <TimeZone DST="60" Label="Baja California" Name="Pacific Standard Time (Mexico)" Offset="-480" OlsonTZ="America/Tijuana"/>
+  <TimeZone DST="60" Label="Hora das Montanhas Rochosas (E.U. Canadá)" Name="Mountain Standard Time" Offset="-420" OlsonTZ="America/Denver"/>
+  <TimeZone Label="Arizona" Name="US Mountain Standard Time" Offset="-420" OlsonTZ="America/Phoenix"/>
+  <TimeZone DST="60" Label="Chihuahua, La Paz, Mazatlan" Name="Mountain Standard Time (Mexico)" Offset="-420" OlsonTZ="America/Chihuahua"/>
+  <TimeZone Label="América Central" Name="Central America Standard Time" Offset="-360" OlsonTZ="America/Guatemala"/>
+  <TimeZone DST="60" Label="Hora Central (E.U. Canadá)" Name="Central Standard Time" Offset="-360" OlsonTZ="America/Chicago"/>
+  <TimeZone DST="60" Label="Guadalajara, Cidade do México, Monterrey" Name="Central Standard Time (Mexico)" Offset="-360" OlsonTZ="America/Mexico_City"/>
+  <TimeZone Label="Saskatchewan" Name="Canada Central Standard Time" Offset="-360" OlsonTZ="America/Regina"/>
+  <TimeZone Label="Bogotá, Lima, Quito" Name="SA Pacific Standard Time" Offset="-300" OlsonTZ="America/Bogota"/>
+  <TimeZone DST="60" Label="Hora do Leste (E.U. Canadá)" Name="Eastern Standard Time" Offset="-300" OlsonTZ="America/New_York"/>
+  <TimeZone Label="Indiana (Leste)" Name="US Eastern Standard Time" Offset="-300" OlsonTZ="Etc/GMT+5"/>
+  <TimeZone Label="Caracas" Name="Venezuela Standard Time" Offset="-240" OlsonTZ="America/Caracas"/>
+  <TimeZone DST="-60" Label="Assunção" Name="Paraguay Standard Time" Offset="-240" OlsonTZ="America/Asuncion"/>
+  <TimeZone DST="60" Label="Hora do Atlântico (Canadá)" Name="Atlantic Standard Time" Offset="-240" OlsonTZ="America/Halifax"/>
+  <TimeZone DST="60" Label="Cuiabá" Name="Central Brazilian Standard Time" Offset="-240" OlsonTZ="America/Cuiaba"/>
+  <TimeZone Label="Georgetown, La Paz, Manaus, San Juan" Name="SA Western Standard Time" Offset="-240" OlsonTZ="America/La_Paz"/>
+  <TimeZone DST="-60" Label="Santiago" Name="Pacific SA Standard Time" Offset="-240" OlsonTZ="America/Santiago"/>
+  <TimeZone DST="60" Label="Newfoundland" Name="Newfoundland Standard Time" Offset="-210" OlsonTZ="America/St_Johns"/>
+  <TimeZone Label="Brasília" Name="E. South America Standard Time" Offset="-180" OlsonTZ="America/Sao_Paulo"/>
+  <TimeZone Label="Buenos Aires" Name="Argentina Standard Time" Offset="-180" OlsonTZ="America/Buenos_Aires"/>
+  <TimeZone Label="Cayenne, Fortaleza" Name="SA Eastern Standard Time" Offset="-180" OlsonTZ="America/Cayenne"/>
+  <TimeZone DST="60" Label="Groenlândia" Name="Greenland Standard Time" Offset="-180" OlsonTZ="America/Godthab"/>
+  <TimeZone Label="Montevidéu" Name="Montevideo Standard Time" Offset="-180" OlsonTZ="America/Montevideo"/>
+  <TimeZone Label="Tempo Universal Coordenado-02" Name="UTC-02" Offset="-120" OlsonTZ="Etc/GMT+2"/>
+  <TimeZone Label="Atlântico Central" Name="Mid-Atlantic Standard Time" Offset="-120" OlsonTZ="Atlantic/South_Georgia"/>
+  <TimeZone DST="60" Label="Açores" Name="Azores Standard Time" Offset="-60" OlsonTZ="Atlantic/Azores"/>
+  <TimeZone Label="Cabo Verde" Name="Cape Verde Standard Time" Offset="-60" OlsonTZ="Atlantic/Cape_Verde"/>
+  <TimeZone Label="Casablanca" Name="Morocco Standard Time" Offset="60" OlsonTZ="Africa/Casablanca"/>
+  <TimeZone Label="Tempo Universal Coordenado" Name="UTC" Offset="0" OlsonTZ="Etc/GMT"/>
+  <TimeZone DST="60" Label="Dublin, Edinburgo, Lisboa, Londres" Name="GMT Standard Time" Offset="0" OlsonTZ="Europe/London"/>
+  <TimeZone Label="Monróvia, Reykjavik" Name="Greenwich Standard Time" Offset="0" OlsonTZ="Africa/Monrovia"/>
+  <TimeZone DST="60" Label="Amsterdam, Berlin, Bern, Roma, Estocolmo, Viena" Name="W. Europe Standard Time" Offset="60" OlsonTZ="Europe/Berlin"/>
+  <TimeZone DST="60" Label="Belgrado, Bratislava, Budapeste, Ljubljana, Pragua" Name="Central Europe Standard Time" Offset="60" OlsonTZ="Europe/Budapest"/>
+  <TimeZone DST="60" Label="Bruxelas, Copenhage, Madri, Paris" Name="Romance Standard Time" Offset="60" OlsonTZ="Europe/Paris"/>
+  <TimeZone DST="60" Label="Sarajevo, Skopje, Varsóvia, Zagreb" Name="Central European Standard Time" Offset="60" OlsonTZ="Europe/Warsaw"/>
+  <TimeZone Label="Oeste da África Central" Name="W. Central Africa Standard Time" Offset="60" OlsonTZ="Africa/Lagos"/>
+  <TimeZone Label="Windhoek" Name="Namibia Standard Time" Offset="120" OlsonTZ="Africa/Windhoek"/>
+  <TimeZone DST="60" Label="Amman" Name="Jordan Standard Time" Offset="120" OlsonTZ="Asia/Amman"/>
+  <TimeZone DST="60" Label="Atenas, Bucareste" Name="GTB Standard Time" Offset="120" OlsonTZ="Europe/Athens"/>
+  <TimeZone DST="60" Label="Beirute" Name="Middle East Standard Time" Offset="120" OlsonTZ="Asia/Beirut"/>
+  <TimeZone Label="Cairo" Name="Egypt Standard Time" Offset="120" OlsonTZ="Africa/Cairo"/>
+  <TimeZone DST="60" Label="Damasco" Name="Syria Standard Time" Offset="120" OlsonTZ="Asia/Damascus"/>
+  <TimeZone Label="Harare, Pretoria" Name="South Africa Standard Time" Offset="120" OlsonTZ="Africa/Johannesburg"/>
+  <TimeZone DST="60" Label="Helsinki, Riga, Sofia, Tallinn, Vilnius" Name="FLE Standard Time" Offset="120" OlsonTZ="Europe/Helsinki"/>
+  <TimeZone Label="Istambul" Name="Turkey Standard Time" Offset="180" OlsonTZ="Asia/Istanbul"/>
+  <TimeZone DST="60" Label="Jerusalém" Name="Israel Standard Time" Offset="120" OlsonTZ="Asia/Jerusalem"/>
+  <TimeZone Label="Minsk" Name="E. Europe Standard Time" Offset="180" OlsonTZ="Europe/Minsk"/>
+  <TimeZone Label="Bagdá" Name="Arabic Standard Time" Offset="180" OlsonTZ="Asia/Baghdad"/>
+  <TimeZone Label="Caliningrado" Name="Kaliningrad Standard Time" Offset="120" OlsonTZ="Europe/Kaliningrad"/>
+  <TimeZone Label="Kuwait, Riyadh" Name="Arab Standard Time" Offset="180" OlsonTZ="Asia/Riyadh"/>
+  <TimeZone Label="Nairobi" Name="E. Africa Standard Time" Offset="180" OlsonTZ="Africa/Nairobi"/>
+  <TimeZone DST="60" Label="Tehran" Name="Iran Standard Time" Offset="210" OlsonTZ="Asia/Tehran"/>
+  <TimeZone Label="Abu Dhabi, Muscat" Name="Arabian Standard Time" Offset="240" OlsonTZ="Asia/Dubai"/>
+  <TimeZone Label="Baku" Name="Azerbaijan Standard Time" Offset="240" OlsonTZ="Asia/Baku"/>
+  <TimeZone Label="Moscou, St Petersburgo, Volgogrado" Name="Russian Standard Time" Offset="180" OlsonTZ="Europe/Moscow"/>
+  <TimeZone Label="Port Louis" Name="Mauritius Standard Time" Offset="240" OlsonTZ="Indian/Mauritius"/>
+  <TimeZone Label="Tbilisi" Name="Georgian Standard Time" Offset="240" OlsonTZ="Asia/Tbilisi"/>
+  <TimeZone Label="Yerevan" Name="Armenian Standard Time" Offset="240" OlsonTZ="Asia/Yerevan"/>
+  <TimeZone Label="Kabul" Name="Afghanistan Standard Time" Offset="270" OlsonTZ="Asia/Kabul"/>
+  <TimeZone Label="Islamabad, Karachi" Name="Pakistan Standard Time" Offset="300" OlsonTZ="Asia/Karachi"/>
+  <TimeZone Label="Tashkent" Name="West Asia Standard Time" Offset="300" OlsonTZ="Asia/Tashkent"/>
+  <TimeZone Label="Chennai, Kolkata, Mumbai, Nova Delhi" Name="India Standard Time" Offset="330" OlsonTZ="Asia/Calcutta"/>
+  <TimeZone Label="Sri Jayawardenepura" Name="Sri Lanka Standard Time" Offset="330" OlsonTZ="Asia/Colombo"/>
+  <TimeZone Label="Kathmandu" Name="Nepal Standard Time" Offset="345" OlsonTZ="Asia/Katmandu"/>
+  <TimeZone Label="Astana" Name="Central Asia Standard Time" Offset="360" OlsonTZ="Asia/Almaty"/>
+  <TimeZone Label="Daca" Name="Bangladesh Standard Time" Offset="360" OlsonTZ="Asia/Dhaka"/>
+  <TimeZone Label="Ekaterimburgo" Name="Ekaterinburg Standard Time" Offset="360" OlsonTZ="Asia/Yekaterinburg"/>
+  <TimeZone Label="Yangon (Rangoon)" Name="Myanmar Standard Time" Offset="390" OlsonTZ="Asia/Rangoon"/>
+  <TimeZone Label="Bangcoc, Hanoi, Jakarta" Name="SE Asia Standard Time" Offset="420" OlsonTZ="Asia/Bangkok"/>
+  <TimeZone Label="Omsk, Novosibirsk" Name="N. Central Asia Standard Time" Offset="420" OlsonTZ="Asia/Novosibirsk"/>
+  <TimeZone Label="Pequim, Chongqing, Hong Kong, Urumqi" Name="China Standard Time" Offset="480" OlsonTZ="Asia/Shanghai"/>
+  <TimeZone Label="Krasnoyarsk" Name="North Asia Standard Time" Offset="480" OlsonTZ="Asia/Krasnoyarsk"/>
+  <TimeZone Label="Kuala Lumpur, Singapore" Name="Singapore Standard Time (or Malay Peninsula Standard Time)" Offset="480" OlsonTZ="Asia/Singapore"/>
+  <TimeZone Label="Perth" Name="W. Australia Standard Time" Offset="480" OlsonTZ="Australia/Perth"/>
+  <TimeZone Label="Taipei" Name="Taipei Standard Time" Offset="480" OlsonTZ="Asia/Taipei"/>
+  <TimeZone Label="Ulaanbaatar" Name="Ulaanbaatar Standard Time" Offset="480" OlsonTZ="Asia/Ulaanbaatar"/>
+  <TimeZone Label="Irkutsk" Name="North Asia East Standard Time" Offset="480" OlsonTZ="Asia/Irkutsk"/>
+  <TimeZone Label="Osaka, Sapporo, Tokyo" Name="Tokyo Standard Time" Offset="540" OlsonTZ="Asia/Tokyo"/>
+  <TimeZone Label="Seoul" Name="Korea Standard Time" Offset="540" OlsonTZ="Asia/Seoul"/>
+  <TimeZone DST="-60" Label="Adelaide" Name="Cen. Australia Standard Time" Offset="570" OlsonTZ="Australia/Adelaide"/>
+  <TimeZone Label="Darwin" Name="AUS Central Standard Time" Offset="570" OlsonTZ="Australia/Darwin"/>
+  <TimeZone Label="Brisbane" Name="E. Australia Standard Time" Offset="600" OlsonTZ="Australia/Brisbane"/>
+  <TimeZone DST="-60" Label="Canberra, Melbourne, Sydney" Name="AUS Eastern Standard Time" Offset="600" OlsonTZ="Australia/Sydney"/>
+  <TimeZone Label="Guam, Port Moresby" Name="West Pacific Standard Time" Offset="600" OlsonTZ="Pacific/Port_Moresby"/>
+  <TimeZone DST="-60" Label="Hobart" Name="Tasmania Standard Time" Offset="600" OlsonTZ="Australia/Hobart"/>
+  <TimeZone Label="Yakutsk" Name="Yakutsk Standard Time" Offset="540" OlsonTZ="Asia/Yakutsk"/>
+  <TimeZone Label="Ilhas Salomão, Nova Caledonia" Name="Central Pacific Standard Time" Offset="660" OlsonTZ="Pacific/Guadalcanal"/>
+  <TimeZone Label="Vladivostok" Name="Vladivostok Standard Time" Offset="600" OlsonTZ="Asia/Vladivostok"/>
+  <TimeZone DST="-60" Label="Auckland, Wellington" Name="New Zealand Standard Time" Offset="720" OlsonTZ="Pacific/Auckland"/>
+  <TimeZone Label="Tempo Universal Coordenado+12" Name="UTC+12" Offset="720" OlsonTZ="Etc/GMT-12"/>
+  <TimeZone DST="60" Label="Fiji" Name="Fiji Standard Time" Offset="720" OlsonTZ="Pacific/Fiji"/>
+  <TimeZone Label="Magadan" Name="Magadan Standard Time" Offset="660" OlsonTZ="Asia/Magadan"/>
+  <TimeZone DST="60" Label="Nuku'alofa" Name="Tonga Standard Time" Offset="780" OlsonTZ="Pacific/Tongatapu"/>
+</TimeZones>

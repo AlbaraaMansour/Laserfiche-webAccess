@@ -1,0 +1,12 @@
+﻿<div class="modal-body">
+    <div class="modal-body-inner">
+        <div role="progressbar" aria-valuetext="{{ message }}" id="ProgressDiv" tabindex="0" class="noFocusOutline" lf-focus>
+            <img lf-src="assets/images/spinner.gif" style="width: 36px"/>
+            <span style="vertical-align: middle">{{ message }}</span>
+        </div>
+
+        <div class="cancel" ng-show="!hideCancel">
+            <button type="button" class="btn btn-primary" ng-click="cancel()" lf-localize="CANCEL"></button>
+        </div>
+    </div>
+</div>

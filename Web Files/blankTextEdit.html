@@ -1,0 +1,43 @@
+<!-- Laserfiche  - Copyright(c) 2009-2013 Compulink Management Center, Inc. -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head>
+    <script>try {var  parts = window.location.hostname.split('.'); if(parts.length > 1) { document.domain = parts.splice(parts.length-2,2).join('.'); } } catch(err) { }</script>
+    <title>Text</title>
+    <meta http-equiv="Cache-Control" content="max-age=1000"/>
+    <style type="text/css">
+        BODY
+        {
+	        font-family: arial; 
+	        font-size:12px;
+	        margin: 0px;
+	        padding: 10px;
+        }
+        P
+        {
+            margin: 0px;
+        }
+        BODY
+        {
+            height:400px;
+        }
+        HTML>BODY 
+        {
+            height:auto;
+            min-height:100%;
+        }
+        .CrosshairCursor { cursor: crosshair; }
+        .DefaultCursor { cursor: default; }
+        .HighlightCursor { cursor: url("assets/images/cursors/highlight.cur"), crosshair; }
+        .RedactionCursor { cursor: url("assets/images/cursors/redaction.cur"), crosshair; }
+    </style>
+    <script>(function() { var a = window; while (a != a.parent) { if (!!a.waWindow) { waWindow = a.waWindow; waDocument = a.waDocument; break } a = a.parent; } if (typeof (waWindow) == 'undefined' || !waWindow) { waWindow = top } })();</script>
+</head>
+<body oncontextmenu="if (waWindow.TextEditCMHandler) waWindow.TextEditCMHandler(event);"
+    onmousedown="if (waWindow.TextEditMouseDownHandler) waWindow.TextEditMouseDownHandler(event);"
+    onmouseup="if (waWindow.TextEditMouseUpHandler) waWindow.TextEditMouseUpHandler(event);"
+    onkeydown=" if (waWindow.TextEditKeyDown) { return waWindow.TextEditKeyDown(event); } else { return true; }"
+    ondrag ="  if (waWindow.TextEditOnDrag) { return waWindow.TextEditOnDrag(event); } else { return true; }"
+    >
+</body>
+</html>

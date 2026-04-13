@@ -1,0 +1,18 @@
+{
+  "name": "My Custom Button",
+  "version": "1.0",
+  "entryPoint": "index.html",
+  "extensionPoints": [
+    {
+      "type": "main-toolbar",
+      "buttons": [
+        {
+          "id": "myCustomButton",
+          "name": "Action Name",
+          "icon": "icon.png",
+          "tooltip": "Click to perform action"
+        }
+      ]
+    }
+  ]
+}
